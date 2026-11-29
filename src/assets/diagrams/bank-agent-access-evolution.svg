@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="624" viewBox="0 0 840 624" role="img" aria-labelledby="title desc">
+  <title id="title">金融AIエージェントのアクセス制御：4モデル比較と到達点</title>
+  <desc id="desc">API未整備期における並行的防御反応である1.入口遮断と2.クレデンシャル共有＋規約転嫁から、3.承認済みAPIとOAuth同意管理、4.細粒度条件強制と強整合台帳（外部商取引・紛争時は署名付き委任）への4モデルの比較、成立境界、残る課題を示す図。</desc>
+  <defs>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="624" rx="16" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif" fill="#0f172a">
+    <text x="420" y="34" text-anchor="middle" font-size="18" font-weight="700">金融AIエージェントのアクセス制御：4モデル比較と到達点</text>
+
+    <!-- Parallel Defense Row: Stage 1 (Left) & Stage 2 (Right) -->
+    <rect x="28" y="54" width="382" height="164" rx="12" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="44" y="79" font-size="14" font-weight="700" fill="#0f172a">① 入口遮断（Bot検知・規約禁止）</text>
+    <rect x="44" y="90" width="184" height="24" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1"/>
+    <text x="136" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">識別：人間 / Bot 推定のみ</text>
+    <text x="44" y="135" font-size="11.5" fill="#334155">代表例：一部銀行・航空会社の未承認Agent遮断</text>
+    <text x="44" y="157" font-size="11.5" fill="#334155">限界：ブラウザ操作型Agentと人間の区別が</text>
+    <text x="44" y="175" font-size="11.5" fill="#334155">困難で、検知と回避のいたちごっこになる</text>
+    <text x="44" y="203" font-size="10.5" font-weight="600" fill="#475569">※ API未整備期の並行的防御反応（遮断型）</text>
+
+    <rect x="430" y="54" width="382" height="164" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="446" y="79" font-size="14" font-weight="700" fill="#991b1b">② クレデンシャル共有＋規約転嫁</text>
+    <rect x="446" y="90" width="176" height="24" rx="12" fill="#fecaca" stroke="#dc2626" stroke-width="1"/>
+    <text x="534" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#7f1d1d">識別：本人 ID / PW のみ</text>
+    <text x="446" y="135" font-size="11.5" fill="#7f1d1d">代表例：Citi Section H ／ Wells Fargo Section 15</text>
+    <text x="446" y="157" font-size="11.5" fill="#7f1d1d">欠陥：失効が銀行から不可視（証拠問題）、漏えい</text>
+    <text x="446" y="175" font-size="11.5" fill="#7f1d1d">後も本人扱い、プロンプト汚染の被害上限なし</text>
+    <text x="446" y="203" font-size="10.5" font-weight="600" fill="#991b1b">※ API未整備期の並行的防御反応（契約自衛型）</text>
+
+    <!-- Converging Arrows (1 & 2 -> 3) -->
+    <path d="M219 218V232H621V218" fill="none" stroke="#475569" stroke-width="1.8"/>
+    <path d="M420 232V265" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+    <text x="432" y="254" font-size="11.5" font-weight="600" fill="#475569">公式API・同意管理への移行（データ参照から更新系へ）</text>
+
+    <!-- Stage 3 -->
+    <rect x="28" y="272" width="784" height="132" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="48" y="298" font-size="14.5" font-weight="700" fill="#92400e">③ 承認済みAPI＋OAuth同意管理</text>
+    <rect x="542" y="280" width="252" height="26" rx="13" fill="#fde68a" stroke="#d97706" stroke-width="1"/>
+    <text x="668" y="297" text-anchor="middle" font-size="11.5" font-weight="600" fill="#78350f">識別：OAuth client_id ＋ トークン</text>
+    <text x="48" y="326" font-size="12" fill="#78350f">代表例：Chase（Section 9：口座データ参照）／ PNC直接認証接続（12/19発効版） ／ 日本の電子決済等代行業API</text>
+    <text x="48" y="349" font-size="12" fill="#78350f">改善：銀行側でアプリ単位の識別とトークン失効が可能（参照系は整理が進む）</text>
+    <text x="48" y="373" font-size="12" font-weight="600" fill="#92400e">限界：現行Chase型は参照中心で自律決済を満たせず、粗いスコープのまま更新系へ広げると</text>
+    <text x="48" y="392" font-size="12" font-weight="600" fill="#92400e">権限内の誤送金・意図逸脱を止められない（銀行側の細粒度条件強制が必須）</text>
+
+    <!-- Arrow 3 -> 4 -->
+    <path d="M420 404V435" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)"/>
+    <text x="432" y="424" font-size="11.5" font-weight="600" fill="#475569">細粒度条件強制＋強整合台帳（外部商取引は署名付き委任へ）</text>
+
+    <!-- Stage 4 -->
+    <rect x="28" y="442" width="784" height="156" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+    <text x="48" y="468" font-size="14.5" font-weight="700" fill="#134e4a">④ 細粒度条件強制＋署名付き委任</text>
+    <rect x="444" y="450" width="350" height="26" rx="13" fill="#99f6e4" stroke="#0f766e" stroke-width="1"/>
+    <text x="619" y="467" text-anchor="middle" font-size="11" font-weight="600" fill="#134e4a">識別：sub(本人)＋client_id/act(Agent)＋条件署名</text>
+    <text x="48" y="497" font-size="11.5" fill="#115e59">主要構成技術・試作（導入途上）：FAPI 2.0 + RAR(独自プロファイル) + 強整合台帳 ／ AP2 v0.2 ／ 日立PoHD(試作)</text>
+    <text x="48" y="521" font-size="12" font-weight="600" fill="#134e4a">到達点：誰が・誰に・上限／宛先／期限を委任し、銀行台帳上でいつ失効したかを双方で検証可能</text>
+    <text x="48" y="546" font-size="11.5" fill="#0f766e">成立境界：達成するのは「被害上限（Blast Radius）の有界化」と「事実証跡の双方検証可能性」であり、</text>
+    <text x="48" y="566" font-size="11.5" fill="#0f766e">枠内での意味的誤送金は残る。責任分界には技術証跡に加えて損失配分の契約合意が別途必要</text>
+    <text x="48" y="586" font-size="11" fill="#115e59">※ 個人ローカルPC Agentには実行権を与えず「下書きAPI＋銀行アプリ帯域外承認」を現実解として分離</text>
+  </g>
+</svg>
