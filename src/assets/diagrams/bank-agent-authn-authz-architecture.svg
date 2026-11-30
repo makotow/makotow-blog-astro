@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="682" viewBox="0 0 840 682" role="img" aria-labelledby="title desc">
+  <title id="title">金融向けAIエージェントの認証・認可・委任アーキテクチャ（4層モデル）</title>
+  <desc id="desc">管理型Agent基盤と個人口座を前提とした4層アーキテクチャ図。Zone A（人間と信頼できる確認画面）、Zone B（AgentランタイムとEgress Proxy）、Zone C（銀行FAPI 2.0認可サーバーと強整合同意・残枠・失効台帳）、Zone D（銀行リソースサーバーとPDP/PEP）の役割分担と、PAR+RAR要求、認可リダイレクト/Dynamic Linking承認、FAPI 2.0 Auth Code取得、同期台帳照会・原子的CAS消費付きAPI呼出、銀行直接認証による失効と銀行起点Kill Switchの制御フローを示す。</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-slate" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#334155"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="682" rx="16" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif" fill="#0f172a">
+    <text x="420" y="32" text-anchor="middle" font-size="18" font-weight="700">金融向けAIエージェントの認証・認可・委任アーキテクチャ（4層モデル）</text>
+    <text x="420" y="53" text-anchor="middle" font-size="11" fill="#475569">前提スコープ：銀行登録・管理型Agent基盤 × 個人口座（法人は複数承認追加、ローカルPC Agentは下書きAPI＋銀行アプリ承認へ分離）</text>
+
+    <!-- Zone A: Top Left -->
+    <rect x="24" y="72" width="318" height="206" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="40" y="93" font-size="11" font-weight="700" fill="#1d4ed8">Zone A（本人側・単一Principal）</text>
+    <text x="40" y="114" font-size="12.5" font-weight="700" fill="#1e3a8a">人間（Principal）＋ 信頼できる確認画面</text>
+    <text x="40" y="139" font-size="11.5" fill="#1e40af">• WebAuthn / FIDO2（Dynamic Linking）</text>
+    <text x="40" y="157" font-size="11" fill="#1e40af">　取引ハッシュを単回 challenge に結合</text>
+    <text x="40" y="180" font-size="11.5" fill="#1e40af">• 銀行公式アプリ / Trusted Surface 上で</text>
+    <text x="40" y="198" font-size="11" fill="#1e40af">　受取人名義・上限・期間を平文確認し承認</text>
+    <text x="40" y="221" font-size="11.5" fill="#1d4ed8">• 銀行直接認証で失効操作を実施し、</text>
+    <text x="40" y="239" font-size="11" fill="#1d4ed8">　銀行署名付き失効レシート（独自拡張）受領</text>
+    <text x="40" y="263" font-size="10.5" fill="#1e3a8a">※ 外部商取引・先端研究：AP2 v0.2 / 日立PoHD</text>
+
+    <!-- Zone C: Top Right -->
+    <rect x="498" y="72" width="318" height="206" rx="12" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="514" y="93" font-size="11" font-weight="700" fill="#0f766e">Zone C（銀行 認可基盤・正本台帳）</text>
+    <text x="514" y="114" font-size="12.5" font-weight="700" fill="#134e4a">銀行 認可サーバー（FAPI 2.0 AS）</text>
+    <text x="514" y="132" font-size="12.5" font-weight="700" fill="#134e4a">＋ 強整合 同意・残枠・失効台帳</text>
+    <text x="514" y="156" font-size="11.5" fill="#115e59">• PAR (RFC 9126) ＋ Auth Code + PKCE</text>
+    <text x="514" y="176" font-size="11" fill="#115e59">• RAR 独自プロファイル (beneficiaryId・上限)</text>
+    <text x="514" y="196" font-size="11.5" fill="#115e59">• 強整合台帳：同意残枠・失効状態の正本</text>
+    <text x="514" y="216" font-size="11" fill="#115e59">• 署名付き失効レシート (独自拡張: seq/kid)</text>
+    <text x="514" y="236" font-size="11.5" fill="#115e59">• 銀行起点 Kill Switch（異常検知連動）</text>
+    <text x="514" y="259" font-size="10.5" fill="#0f766e">※ 下流再委任時のみ RFC 8693 (may_act)</text>
+
+    <!-- Zone B: Bottom Left -->
+    <rect x="24" y="424" width="318" height="222" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="40" y="445" font-size="11" font-weight="700" fill="#b45309">Zone B（管理型エージェント基盤）</text>
+    <text x="40" y="466" font-size="12.5" font-weight="700" fill="#92400e">AI Agent ランタイム ＋ Egress Proxy</text>
+    <text x="40" y="492" font-size="11.5" fill="#78350f">• 登録済み client_id ＋ Client Attestation</text>
+    <text x="40" y="514" font-size="11.5" fill="#78350f">• DPoP鍵 / mTLS証明書をLLM外へ隔離</text>
+    <text x="40" y="532" font-size="11" fill="#78350f">　（事業者侵害耐性には HSM/KMS を推奨）</text>
+    <text x="40" y="555" font-size="11" fill="#78350f">• Proxy隔離はLLMからの鍵抜取防止が対象</text>
+    <text x="40" y="573" font-size="11" fill="#78350f">　（Confused Deputy は層3・層4で抑止）</text>
+    <text x="40" y="596" font-size="11" fill="#92400e">• 銀行明細等は非信頼入力として外部送信遮断</text>
+    <text x="40" y="622" font-size="10.5" fill="#92400e">※ 仲介ProxyがAPI呼出時にDPoP/mTLS証明付与</text>
+
+    <!-- Zone D: Bottom Right -->
+    <rect x="498" y="424" width="318" height="222" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+    <text x="514" y="445" font-size="11" font-weight="700" fill="#475569">Zone D（銀行 執行・検証基盤）</text>
+    <text x="514" y="466" font-size="12.5" font-weight="700" fill="#0f172a">銀行 リソースサーバー /</text>
+    <text x="514" y="484" font-size="12.5" font-weight="700" fill="#0f172a">ポリシー検証ゲートウェイ（PDP/PEP）</text>
+    <text x="514" y="508" font-size="11.5" font-weight="700" fill="#0f172a">取引ごとに以下を強制検証・記録：</text>
+    <text x="514" y="529" font-size="11.5" fill="#334155">① DPoP (RFC 9449) / mTLS 送信者制約</text>
+    <text x="514" y="549" font-size="11.5" fill="#334155">② sub（本人）＋ client_id / act 識別</text>
+    <text x="514" y="569" font-size="11" fill="#334155">③ 同期台帳照会（fail-closed）＋原子的CAS消費</text>
+    <text x="514" y="589" font-size="11" fill="#334155">④ Idempotency-Key ＋ RAR一致 (商取引時AP2)</text>
+    <text x="514" y="609" font-size="11" fill="#334155">⑤ 不変監査ログ ＋ 連続違反時は D→C 異常通知</text>
+    <text x="514" y="631" font-size="10.5" fill="#475569">※ 参照系（Read-only）は同意確認のみ・署名不要</text>
+
+    <!-- Flow (A <-> B): Auth redirect / CIBA -->
+    <path d="M72 278V417" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-slate)"/>
+    <path d="M88 424V285" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-slate)"/>
+    <text x="98" y="344" font-size="10.5" font-weight="600" fill="#334155">認可画面リダイレクト</text>
+    <text x="98" y="360" font-size="10.5" font-weight="600" fill="#334155">／ CIBA通知</text>
+
+    <!-- Flow (2): A <-> C -->
+    <path d="M342 124H491" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+    <path d="M498 138H349" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+    <text x="420" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#1e40af">(2) 本人強認証＋Dynamic Linking</text>
+    <text x="420" y="112" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">確認画面で同意確定（高リスクは都度）</text>
+
+    <!-- Flow (5a): A <-> C -->
+    <path d="M342 206H491" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <path d="M498 222H349" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+    <text x="420" y="182" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">(5) 銀行直接認証で失効操作</text>
+    <text x="420" y="198" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b">台帳反映・予約取消</text>
+    <text x="420" y="242" text-anchor="middle" font-size="10.5" font-weight="600" fill="#991b1b">署名付き失効レシート返却</text>
+
+    <!-- Flow (1): B -> C (non-crossing) -->
+    <path d="M262 424V314H544V285" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arrow-amber)"/>
+    <text x="403" y="304" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">(1) PAR + RAR で委任条件を要求</text>
+
+    <!-- Flow (3): B <-> C (non-crossing parallel paths) -->
+    <path d="M312 424V396H584V285" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+    <path d="M596 278V382H324V417" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <text x="448" y="350" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">(3) Auth Code + PKCE + クライアント認証</text>
+    <text x="448" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#115e59">＋ DPoP/mTLS で短命トークン取得</text>
+
+    <!-- Flow (5b): C <-> D synchronous ledger & Kill Switch -->
+    <path d="M648 278V417" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <path d="M664 424V285" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrow-red)"/>
+    <text x="674" y="324" font-size="10.5" font-weight="700" fill="#991b1b">(5) 同期台帳照会</text>
+    <text x="674" y="340" font-size="10.5" font-weight="600" fill="#991b1b">　(fail-closed)</text>
+    <text x="674" y="358" font-size="10.5" fill="#991b1b">＋ 異常検知→Kill Switch</text>
+    <text x="674" y="376" font-size="10" fill="#b91c1c">※ SSF/CAEPは外部通知用</text>
+
+    <!-- Flow (4): B -> D -->
+    <path d="M342 536H491" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow-slate)"/>
+    <text x="420" y="506" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">(4) API呼出＋DPoP/mTLS</text>
+    <text x="420" y="522" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">＋ Idempotency-Key</text>
+    <text x="420" y="558" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">→ 同期台帳照会・原子的</text>
+    <text x="420" y="574" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">CAS消費後に実行</text>
+
+    <text x="420" y="667" text-anchor="middle" font-size="10.5" fill="#475569">※ 個人PC上の非管理ローカルAgentには実行権を与えず「下書きAPI＋銀行アプリ帯域外承認」へ分離。法人時は複数承認を追加。</text>
+  </g>
+</svg>
