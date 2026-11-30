@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="620" viewBox="0 0 920 620" role="img" aria-labelledby="title desc">
+  <title id="title">AI Agent Skillsの4層セキュリティ設計</title>
+  <desc id="desc">供給・登録の統制、読み込み・発動前の制御、実行時の強制境界の3層と、それらを全層横断で監視する第4層（横断監査と可観測性）の構成図。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#475569"/>
+    </marker>
+    <marker id="audit-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#15803d"/>
+    </marker>
+  </defs>
+  <rect width="920" height="620" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#0f172a">
+    <text x="460" y="38" font-size="22" font-weight="700">AI Agent Skillsの4層セキュリティ設計</text>
+
+    <!-- 第1層 -->
+    <rect x="28" y="68" width="616" height="136" rx="12" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="336" y="104" font-size="18" font-weight="700">第1層：供給・登録の統制</text>
+    <text x="336" y="138" font-size="14.5">配布元の限定・PR静的検査・MCPスキルの固定ミラー化</text>
+    <text x="336" y="168" font-size="13.5" fill="#334155">Managed Settings による強制配布とクライアント版の段階移行</text>
+
+    <path d="M336 206V230" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 第2層 -->
+    <rect x="28" y="236" width="616" height="136" rx="12" fill="#fef3c7" stroke="#b45309"/>
+    <text x="336" y="272" font-size="18" font-weight="700">第2層：読み込み・発動前の制御</text>
+    <text x="336" y="306" font-size="14.5">自律発動禁止（disable-model-invocation）と入力遮断</text>
+    <text x="336" y="336" font-size="13.5" fill="#334155">インラインシェル全面禁止を優先／許可時はフック検査＋全体停止</text>
+
+    <path d="M336 374V398" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 第3層 -->
+    <rect x="28" y="404" width="616" height="186" rx="12" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <text x="336" y="438" font-size="18" font-weight="700">第3層：実行時の強制境界</text>
+
+    <rect x="44" y="458" width="186" height="112" rx="8" fill="#e2e8f0"/>
+    <text x="137" y="488" font-size="14" font-weight="600">ツール遮断・改変防止</text>
+    <text x="137" y="518" font-size="13" fill="#334155">permissions.deny</text>
+    <text x="137" y="544" font-size="13" fill="#334155">.claude/ 書換保護</text>
+
+    <rect x="243" y="458" width="186" height="112" rx="8" fill="#e2e8f0"/>
+    <text x="336" y="488" font-size="14" font-weight="600">隔離と認可の分離</text>
+    <text x="336" y="518" font-size="13" fill="#334155">sandbox 脱出禁止</text>
+    <text x="336" y="544" font-size="13" fill="#334155">サンドボックス内も認可</text>
+
+    <rect x="442" y="458" width="186" height="112" rx="8" fill="#e2e8f0"/>
+    <text x="535" y="488" font-size="14" font-weight="600">無人実行の停止設計</text>
+    <text x="535" y="518" font-size="13" fill="#334155">denyInsteadOfPrompting</text>
+    <text x="535" y="544" font-size="13" fill="#334155">ターン上限・fail-closed</text>
+
+    <!-- 横断接続線 -->
+    <path d="M644 136H674" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#audit-arrow)"/>
+    <path d="M644 304H674" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#audit-arrow)"/>
+    <path d="M644 497H674" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#audit-arrow)"/>
+
+    <!-- 第4層（横断レイヤー） -->
+    <rect x="676" y="68" width="216" height="522" rx="12" fill="#dcfce7" stroke="#15803d"/>
+    <text x="784" y="102" font-size="16" font-weight="700">第4層：横断監査と可観測性</text>
+    <text x="784" y="128" font-size="13" fill="#334155">Observability &amp; Audit</text>
+
+    <rect x="692" y="154" width="184" height="118" rx="10" fill="#ffffff" stroke="#86efac"/>
+    <text x="784" y="192" font-size="14.5" font-weight="600">全3層を横断記録</text>
+    <text x="784" y="220" font-size="13" fill="#334155">供給変更・読込拒否</text>
+    <text x="784" y="244" font-size="13" fill="#334155">実行時認可を網羅</text>
+
+    <rect x="692" y="294" width="184" height="118" rx="10" fill="#ffffff" stroke="#86efac"/>
+    <text x="784" y="332" font-size="14.5" font-weight="600">OTel の設定と範囲</text>
+    <text x="784" y="360" font-size="13" fill="#334155">Exporter 設定が必須</text>
+    <text x="784" y="384" font-size="13" fill="#334155">応答ログ経路に注意</text>
+
+    <rect x="692" y="434" width="184" height="118" rx="10" fill="#ffffff" stroke="#86efac"/>
+    <text x="784" y="472" font-size="14.5" font-weight="600">改ざん耐性と欠損検知</text>
+    <text x="784" y="500" font-size="13" fill="#334155">外部追記ログと突合</text>
+    <text x="784" y="524" font-size="13" fill="#334155">ログ欠損を監視</text>
+  </g>
+</svg>
