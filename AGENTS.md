@@ -49,6 +49,13 @@ Notes:
 - Use `ogImage` as both OGP metadata and article cover image when a post defines it.
 - Posts without `ogImage` use `public/default-og.jpg` for OGP metadata.
 
+## Content Growth Analytics
+
+- For recurring X/blog research, KPI collection, attribution, or content experiments, follow `docs/content-growth-agent-instructions.md`.
+- Treat analytics work as read-only unless the user explicitly asks to publish, post, reply, schedule, or change an external service setting.
+- Never fabricate missing analytics values. Preserve the distinction between zero, unavailable data, and rounded values such as `1K`.
+- Do not store browser credentials, cookies, tokens, DMs, follower lists, or raw personal data in this repository.
+
 ## Design Rules
 
 - Base design on AstroPaper.
