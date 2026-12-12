@@ -1,0 +1,8 @@
+---
+import ArchivesPage from "@/components/ArchivesPage.astro";
+import { getEnglishPosts } from "@/utils/getPostRoutes";
+
+const posts = await getEnglishPosts();
+---
+
+<ArchivesPage {posts} />

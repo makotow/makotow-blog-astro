@@ -44,6 +44,9 @@ Leave it unset for preview builds if preview traffic should not be collected.
 
 - `/` returns 200.
 - `/en/` returns 200.
+- `/en/about/` and `/en/privacy/` return 200.
+- `/en/search/` returns 200.
+- `/en/not-found-check` returns 404 with the English 404 page (`/en/404.html`).
 - `/rss.xml` returns 200.
 - `/en/rss.xml` returns 200.
 - `/sitemap-index.xml` returns 200.

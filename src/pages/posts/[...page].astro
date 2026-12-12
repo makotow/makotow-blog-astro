@@ -1,6 +1,7 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -21,10 +22,17 @@ const { page } = Astro.props;
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const alternates =
+  page.currentPage === 1
+    ? {
+        ja: getRelativeLocaleUrl("ja", "posts"),
+        en: getRelativeLocaleUrl("en", "posts"),
+      }
+    : undefined;
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
-  <Header />
+<Layout title={`${t.pages.postsTitle} | ${config.site.title}`} {alternates}>
+  <Header switchHref={getRelativeLocaleUrl("en", "posts")} />
 
   <Breadcrumb />
 

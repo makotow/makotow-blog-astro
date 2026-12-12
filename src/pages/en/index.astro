@@ -1,20 +1,27 @@
 ---
 import { getRelativeLocaleUrl } from "astro:i18n";
 import IconRss from "@/assets/icons/IconRss.svg";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
+import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
+import LinkButton from "@/components/LinkButton.astro";
 import { getEnglishPosts } from "@/utils/getPostRoutes";
 import { getAssetPath } from "@/utils/withBase";
+import { useTranslations } from "@/i18n";
 import config from "@/config";
 
+const { socials, posts: postsConfig } = config;
+const t = useTranslations("en");
 const description =
   "Engineering notes on cloud infrastructure, AI agents, and running production systems.";
 const posts = await getEnglishPosts();
+const homePath = getRelativeLocaleUrl("en", "");
 const alternates = {
   ja: getRelativeLocaleUrl("ja", ""),
-  en: getRelativeLocaleUrl("en", ""),
+  en: homePath,
 };
 ---
 
@@ -23,8 +30,13 @@ const alternates = {
   {description}
   {alternates}
 >
-  <Header />
-  <main id="main-content" class="app-layout">
+  <Header switchHref={alternates.ja} />
+  <main
+    id="main-content"
+    data-layout="index"
+    data-home-path={homePath}
+    class="app-layout"
+  >
     <section class="border-border border-b pt-8 pb-6">
       <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
         {config.site.title}
@@ -49,15 +61,51 @@ const alternates = {
         I'm makotow, an architect who helps organizations in regulated
         industries adopt cloud infrastructure and AI. This blog reflects my
         personal views.
+        <LinkButton
+          class="hover:text-accent underline decoration-dashed underline-offset-4"
+          href={getRelativeLocaleUrl("en", "about")}
+        >
+          About
+        </LinkButton>
       </p>
+      {
+        socials.length > 0 && (
+          <div class="mt-4 flex max-sm:flex-col sm:items-center">
+            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
+              {t.home.socialLinks}:
+            </div>
+            <Socials />
+          </div>
+        )
+      }
     </section>
 
     <section class="pt-8 pb-6">
       <h2 class="text-2xl font-semibold tracking-wide">English articles</h2>
       <ul>
-        {posts.map(post => <Card variant="h3" {...post} />)}
+        {
+          posts
+            .slice(0, postsConfig.perIndex)
+            .map(post => <Card variant="h3" {...post} />)
+        }
       </ul>
     </section>
+
+    <div class="my-8 text-center">
+      <LinkButton href={getRelativeLocaleUrl("en", "posts")}>
+        {t.home.allPosts}
+        <IconArrowRight class="inline-block rtl:-rotate-180" />
+      </LinkButton>
+    </div>
   </main>
   <Footer />
 </Layout>
+
+<script>
+  const indexLayout = (document.querySelector("#main-content") as HTMLElement)
+    ?.dataset;
+  const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+  if (indexLayout?.layout) {
+    sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
+  }
+</script>

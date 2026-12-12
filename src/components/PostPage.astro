@@ -1,6 +1,9 @@
 ---
 import { render } from "astro:content";
 import { Image } from "astro:assets";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import tz from "dayjs/plugin/timezone";
 import PostLayout from "@/layouts/PostLayout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
@@ -8,6 +11,7 @@ import Datetime from "@/components/Datetime.astro";
 import Tag from "@/components/Tag.astro";
 import type { PostPageProps } from "@/utils/getPostRoutes";
 import { slugifyStr } from "@/utils/slugify";
+import { tplStr, useTranslations } from "@/i18n";
 import EditPost from "@/pages/posts/[...slug]/_components/EditPost.astro";
 import ShareLinks from "@/pages/posts/[...slug]/_components/ShareLinks.astro";
 import BackButton from "@/pages/posts/[...slug]/_components/BackButton.astro";
@@ -16,10 +20,14 @@ import AdjacentPostNav from "@/pages/posts/[...slug]/_components/AdjacentPostNav
 import ImageZoom from "@/pages/posts/[...slug]/_components/ImageZoom.astro";
 import config from "@/config";
 
+dayjs.extend(utc);
+dayjs.extend(tz);
+
 type Props = PostPageProps;
-const { post, prevPost, nextPost, alternates } = Astro.props;
+const { post, prevPost, nextPost, alternates, sourcePubDatetime } = Astro.props;
 const english = Astro.currentLocale === "en";
 const alternate = alternates?.[english ? "ja" : "en"];
+const t = useTranslations(Astro.currentLocale ?? config.site.lang);
 
 const {
   title,
@@ -50,6 +58,12 @@ const ogImage = ogImageUrl
 const remoteCoverImage = typeof initOgImage === "string" ? ogImage : undefined;
 const localCoverImage =
   typeof initOgImage === "string" ? undefined : initOgImage;
+const originalDate =
+  english && sourcePubDatetime
+    ? dayjs(sourcePubDatetime)
+        .tz(timezone ?? config.site.timezone)
+        .format("D MMM, YYYY")
+    : undefined;
 ---
 
 <PostLayout
@@ -63,14 +77,14 @@ const localCoverImage =
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
 >
-  <Header />
+  <Header switchHref={alternate} />
 
   <BackButton />
 
   <main
     id="main-content"
     class:list={["post-layout", { "mt-8": !config.features.showBackButton }]}
-    data-pagefind-body={english ? undefined : ""}
+    data-pagefind-body
   >
     <h1 class="text-accent inline-block text-2xl font-bold sm:text-3xl">
       {title}
@@ -89,6 +103,14 @@ const localCoverImage =
       </span>
       <EditPost {hideEditPost} {post} class="max-sm:hidden" />
     </div>
+
+    {
+      originalDate && (
+        <p data-pagefind-ignore class="text-muted-foreground mb-2 text-sm">
+          {tplStr(t.post.translatedFromJapanese, { date: originalDate })}
+        </p>
+      )
+    }
 
     {
       alternate && (
@@ -154,17 +176,11 @@ const localCoverImage =
 
     <ImageZoom />
 
-    {
-      !english && (
-        <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
-          {tags.map(tag => (
-            <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />
-          ))}
-        </ul>
-      )
-    }
+    <ul class="mt-4 mb-8 flex flex-wrap gap-4 sm:my-8">
+      {tags.map(tag => <Tag tag={slugifyStr(tag)} tagName={tag} size="sm" />)}
+    </ul>
 
-    <ShareLinks />
+    <ShareLinks {title} />
 
     <hr class="my-8 border-dashed" />
 

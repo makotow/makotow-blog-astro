@@ -12,6 +12,7 @@ export type PostPageProps = {
   prevPost: AdjacentPost | null;
   nextPost: AdjacentPost | null;
   alternates?: Record<Locale, string>;
+  sourcePubDatetime?: Date;
 };
 
 function postSlug(post: Post) {
@@ -29,11 +30,13 @@ async function getPostEditions() {
     getCollection("posts"),
     getCollection("translations"),
   ]);
-  const sourceSlugs = new Set(
-    originals.filter(post => post.data.lang === "ja").map(postSlug)
+  const sourceBySlug = new Map(
+    originals
+      .filter(post => post.data.lang === "ja")
+      .map(post => [postSlug(post), post])
   );
   for (const translation of translations) {
-    if (!sourceSlugs.has(postSlug(translation))) {
+    if (!sourceBySlug.has(postSlug(translation))) {
       throw new Error(
         `English translation has no Japanese source: ${translation.filePath}`
       );
@@ -46,7 +49,7 @@ async function getPostEditions() {
     publishedSources.has(postSlug(post))
   );
 
-  return { ja, en };
+  return { ja, en, sourceBySlug };
 }
 
 export async function getEnglishPosts() {
@@ -74,6 +77,10 @@ export async function getPostRoutes(locale: Locale) {
         prevPost: adjacentPost(posts[index - 1]),
         nextPost: adjacentPost(posts[index + 1]),
         alternates,
+        sourcePubDatetime:
+          locale === "en"
+            ? editions.sourceBySlug.get(slug)?.data.pubDatetime
+            : undefined,
       } satisfies PostPageProps,
     };
   });

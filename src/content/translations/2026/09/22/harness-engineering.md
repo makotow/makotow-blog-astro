@@ -76,7 +76,7 @@ Model updates, prompt changes, and adjustments to tools, permissions, and contex
 
 A useful way to think about reliability is **agent quality ≈ model × harness × evaluation × operations**. This is a conceptual model: weakness in one component can undermine the system. A capable model needs appropriate permissions, context, and validation; the resulting system needs evaluations that can detect when its behavior drifts.
 
-The next article looks at debugging multi-turn agent runs by identifying where a failure first occurred. [Read the follow-up in Japanese](/2026/09/22/agent-evaluation-debugging/).
+The next article looks at debugging multi-turn agent runs by identifying where a failure first occurred. [Read the follow-up: From Scoring to Debugging AI Agents](/en/2026/09/22/agent-evaluation-debugging/).
 
 ## Reference
 

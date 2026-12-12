@@ -7,7 +7,7 @@ import LinkButton from "./LinkButton.astro";
 import { useTranslations } from "@/i18n";
 
 type Props = {
-  page: Page<CollectionEntry<"posts">>;
+  page: Page<CollectionEntry<"posts" | "translations">>;
 };
 
 const { page } = Astro.props;
