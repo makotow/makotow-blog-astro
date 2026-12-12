@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   assertUniqueCanonicalPaths,
   validatePostSource,
+  validateTranslationSource,
 } from "../lib/post-source-contract.mjs";
 
 test("accepts a valid dated post path and preserves a dotted slug", () => {
@@ -70,5 +71,61 @@ test("rejects duplicate canonical paths", () => {
         { canonicalPath: "/2026/09/13/post/", source: "post.mdx" },
       ]),
     /Duplicate canonical post path/
+  );
+});
+
+test("accepts a translation path whose pubDatetime is later than its directory date", () => {
+  assert.deepEqual(
+    validateTranslationSource({
+      relativePath: "2026/09/22/harness-engineering.md",
+      pubDatetime: "2026-12-13T00:01:00+09:00",
+    }),
+    {
+      canonicalPath: "/en/2026/09/22/harness-engineering/",
+      sourceCanonicalPath: "/2026/09/22/harness-engineering/",
+      normalizedPath: "2026/09/22/harness-engineering.md",
+    }
+  );
+});
+
+test("rejects a translation path without a day segment", () => {
+  assert.throws(
+    () =>
+      validateTranslationSource({
+        relativePath: "2026/09/harness-engineering.md",
+        pubDatetime: "2026-12-13T00:01:00+09:00",
+      }),
+    /Invalid post source path: 2026\/09\/harness-engineering\.md/
+  );
+});
+
+test("rejects a translation path with an invalid calendar date", () => {
+  assert.throws(
+    () =>
+      validateTranslationSource({
+        relativePath: "2026/02/30/harness-engineering.md",
+        pubDatetime: "2026-12-13T00:01:00+09:00",
+      }),
+    /Invalid calendar date/
+  );
+});
+
+test("rejects a translation with missing or invalid pubDatetime", () => {
+  assert.throws(
+    () =>
+      validateTranslationSource({
+        relativePath: "2026/09/22/harness-engineering.md",
+        pubDatetime: "",
+      }),
+    /Missing pubDatetime for translation source/
+  );
+
+  assert.throws(
+    () =>
+      validateTranslationSource({
+        relativePath: "2026/09/22/harness-engineering.md",
+        pubDatetime: "not-a-date",
+      }),
+    /Invalid pubDatetime for translation source/
   );
 });

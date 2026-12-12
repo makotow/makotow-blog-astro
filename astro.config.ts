@@ -36,10 +36,17 @@ export default defineConfig({
     sitemap({
       filter: page =>
         config.features?.showArchives !== false || !page.endsWith("/archives/"),
+      i18n: {
+        defaultLocale: "ja",
+        locales: {
+          ja: "ja",
+          en: "en",
+        },
+      },
     }),
   ],
   i18n: {
-    locales: ["ja"],
+    locales: ["ja", "en"],
     defaultLocale: "ja",
     routing: {
       prefixDefaultLocale: false,

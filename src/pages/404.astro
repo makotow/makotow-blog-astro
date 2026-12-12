@@ -28,6 +28,14 @@ const t = useTranslations(locale);
       >
         {t.notFound.goHome}
       </LinkButton>
+      <LinkButton
+        href={getRelativeLocaleUrl("en", "")}
+        lang="en"
+        hreflang="en"
+        class="text-muted-foreground hover:text-accent text-sm underline decoration-dashed underline-offset-4"
+      >
+        English home
+      </LinkButton>
     </div>
   </main>
 

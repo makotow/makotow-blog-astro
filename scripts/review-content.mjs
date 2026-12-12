@@ -4,6 +4,7 @@ import YAML from "yaml";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
 const postsRoot = path.join(repoRoot, "src/content/posts");
+const translationsRoot = path.join(repoRoot, "src/content/translations");
 const reportsRoot = path.join(repoRoot, "reports");
 const checklistPath = path.join(reportsRoot, "content-review-checklist.md");
 const csvPath = path.join(reportsRoot, "content-review-summary.csv");
@@ -102,9 +103,9 @@ function countMatches(body, pattern) {
   return [...body.matchAll(pattern)].length;
 }
 
-function canonicalUrlFor(relativePath) {
+function canonicalUrlFor(relativePath, urlPrefix = "") {
   const parsed = path.parse(relativePath);
-  return `/${parsed.dir}/${parsed.name}/`;
+  return `${urlPrefix}/${parsed.dir}/${parsed.name}/`;
 }
 
 function verifyLocalAssets(filePath, targets) {
@@ -116,10 +117,11 @@ function verifyLocalAssets(filePath, targets) {
     });
 }
 
-function postStats(filePath) {
+function postStats(filePath, { rootDir, urlPrefix, collection }) {
   const source = fs.readFileSync(filePath, "utf8");
   const { frontmatter, body } = splitFrontmatter(source, filePath);
-  const relativePath = path.relative(postsRoot, filePath);
+  const relativePath = path.relative(rootDir, filePath);
+  const sourcePath = path.relative(repoRoot, filePath);
   const images = findMarkdownImages(body);
   const links = findMarkdownLinks(body);
   const localAssets = verifyLocalAssets(
@@ -128,8 +130,10 @@ function postStats(filePath) {
   );
 
   return {
+    collection,
     relativePath,
-    canonicalUrl: canonicalUrlFor(relativePath),
+    sourcePath,
+    canonicalUrl: canonicalUrlFor(relativePath, urlPrefix),
     title: String(frontmatter.title ?? path.parse(filePath).name).trim(),
     pubDatetime: String(frontmatter.pubDatetime ?? ""),
     imageCount: images.length,
@@ -151,6 +155,7 @@ function csvEscape(value) {
 
 function writeCsv(stats) {
   const header = [
+    "collection",
     "path",
     "canonicalUrl",
     "title",
@@ -169,7 +174,8 @@ function writeCsv(stats) {
     header.map(csvEscape).join(","),
     ...stats.map(post =>
       [
-        post.relativePath,
+        post.collection,
+        post.sourcePath,
         post.canonicalUrl,
         post.title,
         post.pubDatetime,
@@ -191,9 +197,13 @@ function writeCsv(stats) {
 }
 
 function writeChecklist(stats) {
-  const byPath = new Map(stats.map(post => [post.relativePath, post]));
+  const postStatsOnly = stats.filter(post => post.collection === "posts");
+  const translationStatsOnly = stats.filter(
+    post => post.collection === "translations"
+  );
+  const byPath = new Map(postStatsOnly.map(post => [post.relativePath, post]));
   const missingAssets = stats.flatMap(post =>
-    post.localAssetMissing.map(asset => `${post.relativePath}: ${asset.target}`)
+    post.localAssetMissing.map(asset => `${post.sourcePath}: ${asset.target}`)
   );
   const postsWithOgImage = stats.filter(post => post.hasOgImage).length;
   const embeddedPosts = stats
@@ -211,7 +221,8 @@ function writeChecklist(stats) {
     "",
     "## Machine Summary",
     "",
-    `- Posts scanned: ${stats.length}`,
+    `- Posts scanned: ${postStatsOnly.length}`,
+    `- Translations scanned: ${translationStatsOnly.length}`,
     `- Posts with per-post ogImage: ${postsWithOgImage}`,
     `- Local asset reference failures: ${missingAssets.length}`,
     `- Posts with raw HTML embeds: ${embeddedPosts.length}`,
@@ -273,9 +284,29 @@ function writeChecklist(stats) {
 }
 
 function main() {
-  const stats = walk(postsRoot, filePath => filePath.endsWith(".md"))
+  const postStatsList = walk(postsRoot, filePath =>
+    /\.(md|mdx)$/.test(filePath)
+  )
     .sort()
-    .map(postStats);
+    .map(filePath =>
+      postStats(filePath, {
+        rootDir: postsRoot,
+        urlPrefix: "",
+        collection: "posts",
+      })
+    );
+  const translationStatsList = fs.existsSync(translationsRoot)
+    ? walk(translationsRoot, filePath => /\.(md|mdx)$/.test(filePath))
+        .sort()
+        .map(filePath =>
+          postStats(filePath, {
+            rootDir: translationsRoot,
+            urlPrefix: "/en",
+            collection: "translations",
+          })
+        )
+    : [];
+  const stats = [...postStatsList, ...translationStatsList];
 
   fs.mkdirSync(reportsRoot, { recursive: true });
   writeCsv(stats);
@@ -285,7 +316,9 @@ function main() {
     (total, post) => total + post.localAssetMissing.length,
     0
   );
-  console.log(`Content review prepared for ${stats.length} posts.`);
+  console.log(
+    `Content review prepared for ${postStatsList.length} posts and ${translationStatsList.length} translations.`
+  );
   console.log(`Representative posts: ${representativeSlugs.length}.`);
   console.log(`Missing local asset references: ${missingAssets}.`);
   console.log(`Checklist: ${checklistPath}`);

@@ -36,7 +36,7 @@ export default {
   footer: {
     copyright: "Copyright",
     allRightsReserved: "All rights reserved.",
-    privacy: "Privacy policy",
+    privacy: "Privacy policy (Japanese)",
   },
   pages: {
     tagTitle: "Tag",

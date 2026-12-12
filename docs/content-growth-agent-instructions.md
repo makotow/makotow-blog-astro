@@ -146,7 +146,7 @@
 
 ### ブログリポジトリ
 
-記事の正本は `src/content/posts/YYYY/MM/DD/<slug>.md`。frontmatter から日時、タイトル、タグ、カテゴリ、説明、公開状態、URL を取得する。
+記事の正本は日本語版が `src/content/posts/YYYY/MM/DD/<slug>.md`（URL: `/YYYY/MM/DD/<slug>/`）、英語翻訳版が `src/content/translations/YYYY/MM/DD/<slug>.md`（URL: `/en/YYYY/MM/DD/<slug>/`）。frontmatter から日時、タイトル、タグ、カテゴリ、説明、公開状態、言語、URL を取得する。
 
 ### Google Analytics 4
 
@@ -156,14 +156,14 @@
 - 平均エンゲージメント時間
 - エンゲージメント率
 - 参照元 / メディア
-- ランディングページ
+- ランディングページ（日本語 `/` 配下と英語 `/en/` 配下をパス別フィルタで比較）
 - X 用 UTM からの流入
 
 このサイトは、本番ビルドに `PUBLIC_GA_MEASUREMENT_ID` が設定された場合に GA4 を有効にする。
 
 ### Google Search Console
 
-- ページ別・検索クエリ別のクリック
+- ページ別・検索クエリ別のクリック（`/en/` パス別フィルタで英語記事の流入を分離して確認）
 - インプレッション
 - CTR
 - 平均掲載順位
@@ -225,6 +225,7 @@
 ```text
 content_id
 post_url
+lang
 content_type
 created_at_jst
 campaign_id
@@ -259,6 +260,7 @@ notes
 ```text
 article_id
 article_url
+lang
 published_at_jst
 campaign_id
 primary_theme
@@ -288,7 +290,7 @@ utm_campaign=YYYY-MM-<topic-or-article-slug>
 utm_content=<format>-<sequence>
 ```
 
-ブログ記事と X 投稿を `campaign_id` と UTM で結び、別々に評価して終わらせない。
+`lang` には `ja` または `en` を記録する。英語版の X 展開では、同一キャンペーン内で `utm_content=en-<format>-<sequence>` のように言語プレフィックスを付け、日英の流入を分けて比較できるようにする。ブログ記事と X 投稿を `campaign_id` と UTM で結び、別々に評価して終わらせない。
 
 ## 実験の判断ルール
 

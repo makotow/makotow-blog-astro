@@ -44,7 +44,7 @@ Notes:
 - Do not change existing article URLs unless the user explicitly requests it.
 - Preserve case-sensitive and dotted slugs such as `Introduction-to-servicemesh-part1`, `19.07`, and `19.04.1`.
 - Preserve Hugo `aliases` as Cloudflare 301 redirects.
-- Keep English posts mixed into the main archive; do not introduce `/en/` routing unless the user decides to.
+- Keep existing English posts at their archived URLs. Add new English translations under `src/content/translations/YYYY/MM/DD/` with the same filename as the Japanese original. Publish them under `/en/YYYY/MM/DD/:slug/`.
 - Keep raw HTML embeds if they are part of the migrated content, but verify representative posts manually.
 - Use `ogImage` as both OGP metadata and article cover image when a post defines it.
 - Posts without `ogImage` use `public/default-og.jpg` for OGP metadata.

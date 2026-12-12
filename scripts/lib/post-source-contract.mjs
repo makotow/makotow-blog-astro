@@ -12,7 +12,7 @@ function calendarDateIsValid(year, month, day) {
   );
 }
 
-export function validatePostSource({ relativePath, pubDatetime }) {
+function parseValidatedPostPath(relativePath) {
   const normalizedPath = relativePath.split(path.sep).join("/");
   const match = normalizedPath.match(POST_PATH_PATTERN);
   if (!match?.groups) {
@@ -27,6 +27,13 @@ export function validatePostSource({ relativePath, pubDatetime }) {
       `Invalid calendar date in post source path: ${normalizedPath}`
     );
   }
+
+  return { year, month, day, slug, normalizedPath };
+}
+
+export function validatePostSource({ relativePath, pubDatetime }) {
+  const { year, month, day, slug, normalizedPath } =
+    parseValidatedPostPath(relativePath);
 
   const pathDate = `${year}-${month}-${day}`;
   const rawPublicationDate = String(pubDatetime ?? "").trim();
@@ -50,6 +57,32 @@ export function validatePostSource({ relativePath, pubDatetime }) {
 
   return {
     canonicalPath: `/${year}/${month}/${day}/${slug}/`,
+    normalizedPath,
+  };
+}
+
+export function validateTranslationSource({ relativePath, pubDatetime }) {
+  const { year, month, day, slug, normalizedPath } =
+    parseValidatedPostPath(relativePath);
+
+  const rawPublicationDate = String(pubDatetime ?? "").trim();
+  if (!rawPublicationDate) {
+    throw new Error(
+      `Missing pubDatetime for translation source: ${normalizedPath}`
+    );
+  }
+
+  // Translations keep the Japanese source's date in the directory path while
+  // `pubDatetime` records when the English edition is published.
+  if (!Number.isFinite(Date.parse(rawPublicationDate))) {
+    throw new Error(
+      `Invalid pubDatetime for translation source: ${normalizedPath}; received ${rawPublicationDate}`
+    );
+  }
+
+  return {
+    canonicalPath: `/en/${year}/${month}/${day}/${slug}/`,
+    sourceCanonicalPath: `/${year}/${month}/${day}/${slug}/`,
     normalizedPath,
   };
 }
