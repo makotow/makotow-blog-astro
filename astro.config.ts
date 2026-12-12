@@ -1,3 +1,7 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { AstroIntegration } from "astro";
 import { defineConfig, envField, svgoOptimizer } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
@@ -14,6 +18,26 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import rehypeTableScroll from "./src/utils/rehypeTableScroll";
 import config from "./astro-paper.config";
+
+function emitEn404Page(): AstroIntegration {
+  return {
+    name: "emit-en-404-page",
+    hooks: {
+      "astro:build:done": async ({ dir }) => {
+        const distDir = fileURLToPath(dir);
+        const generatedPath = path.join(distDir, "en", "404", "index.html");
+        const targetPath = path.join(distDir, "en", "404.html");
+        if (fs.existsSync(generatedPath)) {
+          await fs.promises.rename(generatedPath, targetPath);
+          await fs.promises.rm(path.join(distDir, "en", "404"), {
+            recursive: true,
+            force: true,
+          });
+        }
+      },
+    },
+  };
+}
 
 export default defineConfig({
   site: config.site.url,
@@ -44,6 +68,7 @@ export default defineConfig({
         },
       },
     }),
+    emitEn404Page(),
   ],
   i18n: {
     locales: ["ja", "en"],

@@ -8,6 +8,7 @@ const urls = [
   "http://localhost/2026/07/06/hugo-to-astro-with-ai-agent/",
   "http://localhost/search/",
   "http://localhost/en/",
+  "http://localhost/en/search/",
   "http://localhost/en/2026/09/22/harness-engineering/",
 ];
 

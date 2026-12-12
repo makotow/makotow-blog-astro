@@ -1,0 +1,47 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Card from "@/components/Card.astro";
+import Footer from "@/components/Footer.astro";
+import Pagination from "@/components/Pagination.astro";
+import { getEnglishPosts } from "@/utils/getPostRoutes";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getEnglishPosts();
+  return paginate(posts, { pageSize: config.posts.perPage });
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+
+const locale = Astro.currentLocale ?? "en";
+const t = useTranslations(locale);
+const alternates =
+  page.currentPage === 1
+    ? {
+        ja: getRelativeLocaleUrl("ja", "posts"),
+        en: getRelativeLocaleUrl("en", "posts"),
+      }
+    : undefined;
+---
+
+<Layout title={`${t.pages.postsTitle} | ${config.site.title}`} {alternates}>
+  <Header switchHref={getRelativeLocaleUrl("ja", "posts")} />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.postsTitle} pageDesc={t.pages.postsDesc}>
+    <ul>
+      {page.data.map(data => <Card {...data} />)}
+    </ul>
+  </Main>
+
+  <Pagination {page} />
+
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

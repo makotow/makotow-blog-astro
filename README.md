@@ -116,10 +116,12 @@ can implement and verify it independently.
 
 ## English editions
 
-The English landing page at `/en/` introduces the blog, provides an English RSS
-feed at `/en/rss.xml`, and lists translated articles. The header links to each
-language's home page, and each translated article links directly to the other
-edition.
+The English edition lives under `/en/`, with a landing page (`/en/`), paginated
+posts (`/en/posts/`), tag pages (`/en/tags/`), archives (`/en/archives/`),
+search (`/en/search/`), About (`/en/about/`), Privacy Policy (`/en/privacy/`),
+a localized `/en/404.html`, and an English RSS feed at `/en/rss.xml`. The header
+links to the matching page (or language home), and each translated article links
+directly to the other edition.
 
 For a new translation, place the Markdown file in
 `src/content/translations/YYYY/MM/DD/` with the same filename as its Japanese
@@ -131,10 +133,11 @@ both editions are eligible for publication.
 
 Notes on frontmatter, search, and verification:
 
-- `tags`, `featured`, and `aliases` in translation frontmatter are currently
-  unused on `/en/` pages and `_redirects` (the schema is shared with `posts`).
-- Client-side Pagefind search currently indexes Japanese pages only until an
-  `/en/search/` page is added.
+- `tags` are active on English articles and `/en/tags/`; `featured` and
+  `aliases` in translation frontmatter remain unused on `/en/` pages and
+  `_redirects` (the schema is shared with `posts`).
+- Client-side Pagefind search indexes both `ja` and `en` pages (`/search/` and
+  `/en/search/`).
 - Run `npm test`, `npm run build`, `npm run verify:migration`,
   `npm run review:content`, `npm run verify:links`, and `npm run lhci` before
   release to verify local assets, English RSS, canonical/alternate links, and

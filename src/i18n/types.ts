@@ -19,6 +19,7 @@ export interface UIStrings {
     editPage: string;
     previousPost: string;
     nextPost: string;
+    translatedFromJapanese: string;
   };
   pagination: {
     prev: string;
@@ -51,6 +52,9 @@ export interface UIStrings {
 
     searchTitle: string;
     searchDesc: string;
+    searchDevModeTitle: string;
+    searchDevModeDesc: string;
+    searchDevModeHint: string;
   };
   a11y: {
     skipToContent: string;

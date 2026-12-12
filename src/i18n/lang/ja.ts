@@ -21,6 +21,7 @@ export default {
     editPage: "ページを編集",
     previousPost: "前の記事",
     nextPost: "次の記事",
+    translatedFromJapanese: "日本語版から翻訳（元記事公開日: {{date}}）",
   },
   pagination: {
     prev: "前へ",
@@ -53,6 +54,11 @@ export default {
 
     searchTitle: "検索",
     searchDesc: "記事を検索します。",
+    searchDevModeTitle: "開発モード:",
+    searchDevModeDesc:
+      "古い検索インデックスを誤表示しないため、検索は無効です。",
+    searchDevModeHint:
+      "検索を確認するには、ビルド後のサイトをプレビューしてください。",
   },
   a11y: {
     skipToContent: "本文へ移動",

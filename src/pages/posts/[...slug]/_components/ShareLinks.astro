@@ -1,8 +1,14 @@
 ---
 import LinkButton from "@/components/LinkButton.astro";
 import { tplStr, useTranslations } from "@/i18n";
+import { brandLabel } from "@/utils/brandLabel";
 import config from "@/config";
 
+type Props = {
+  title?: string;
+};
+
+const { title: postTitle } = Astro.props;
 const { shareLinks } = config;
 const t = useTranslations(Astro.currentLocale);
 
@@ -12,9 +18,6 @@ const icons = import.meta.glob<{
 
 const pageUrl = Astro.url;
 
-const platformLabel = (name: string) =>
-  name.charAt(0).toUpperCase() + name.slice(1);
-
 const items = await Promise.all(
   shareLinks.map(async ({ name, url, linkTitle }) => {
     const mod = await icons[`/src/assets/icons/socials/${name}.svg`]?.();
@@ -23,8 +26,12 @@ const items = await Promise.all(
       linkTitle ??
       (name === "mail"
         ? t.post.sharePostViaEmail
-        : tplStr(t.post.sharePostOn, { platform: platformLabel(name) }));
-    return { url, title, Icon };
+        : tplStr(t.post.sharePostOn, { platform: brandLabel(name) }));
+    const href =
+      name === "mail" && postTitle
+        ? `mailto:?subject=${encodeURIComponent(postTitle)}&body=${encodeURIComponent(pageUrl.href)}`
+        : `${url}${pageUrl}`;
+    return { href, title, Icon };
   })
 );
 ---
@@ -34,10 +41,10 @@ const items = await Promise.all(
     <div class="flex flex-none flex-col items-center justify-center gap-1 md:items-start">
       <span class="italic">{t.post.sharePostIntro}</span>
       <div class="text-center">
-        {items.map(({ url, title, Icon }) =>
+        {items.map(({ href, title, Icon }) =>
           Icon ? (
             <LinkButton
-              href={`${url}${pageUrl}`}
+              href={href}
               class="scale-90 p-2 hover:rotate-6 sm:p-1"
               title={title}
               target="_blank"

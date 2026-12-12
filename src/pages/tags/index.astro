@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
@@ -15,10 +16,14 @@ const tags = getUniqueTags(posts);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
+const alternates = {
+  ja: getRelativeLocaleUrl("ja", "tags"),
+  en: getRelativeLocaleUrl("en", "tags"),
+};
 ---
 
-<Layout title={`${t.pages.tagsTitle} | ${config.site.title}`}>
-  <Header />
+<Layout title={`${t.pages.tagsTitle} | ${config.site.title}`} {alternates}>
+  <Header switchHref={alternates.en} />
 
   <Breadcrumb />
 

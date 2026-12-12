@@ -557,15 +557,27 @@ async function main() {
     result: rssFilesOk ? "PASS" : "FAIL",
   });
 
-  const enIndexFileOk = fs.existsSync(distFileForPath("/en/"));
-  addResult(results, {
-    type: "english-landing-file",
-    source: "src/pages/en/index.astro",
-    target: "/en/",
-    expected: "exists",
-    actual: enIndexFileOk ? "exists" : "missing",
-    result: enIndexFileOk ? "PASS" : "FAIL",
-  });
+  const staticEnglishFiles = [
+    ["src/pages/en/index.astro", "/en/"],
+    ["src/pages/en/about.astro", "/en/about/"],
+    ["src/pages/en/privacy.astro", "/en/privacy/"],
+    ["src/pages/en/search.astro", "/en/search/"],
+    ["src/pages/en/posts/[...page].astro", "/en/posts/"],
+    ["src/pages/en/tags/index.astro", "/en/tags/"],
+    ["src/pages/en/archives/index.astro", "/en/archives/"],
+    ["src/pages/en/404.astro", "/en/404.html"],
+  ];
+  for (const [sourceFile, urlPath] of staticEnglishFiles) {
+    const fileOk = fs.existsSync(distFileForPath(urlPath));
+    addResult(results, {
+      type: "english-page-file",
+      source: sourceFile,
+      target: urlPath,
+      expected: "exists",
+      actual: fileOk ? "exists" : "missing",
+      result: fileOk ? "PASS" : "FAIL",
+    });
+  }
 
   const enRssFileOk = fs.existsSync(path.join(distRoot, "en/rss.xml"));
   addResult(results, {
@@ -576,29 +588,40 @@ async function main() {
     result: enRssFileOk ? "PASS" : "FAIL",
   });
 
-  const homeAlternates = {
-    ja: `${siteOrigin}/`,
-    en: `${siteOrigin}/en/`,
-    "x-default": `${siteOrigin}/`,
-  };
-  for (const [label, urlPath] of [
-    ["ja-home", "/"],
-    ["en-home", "/en/"],
-  ]) {
-    const check = inspectLocaleMetadata({
-      urlPath,
-      expectedCanonical: `${siteOrigin}${urlPath}`,
-      expectedAlternates: homeAlternates,
-    });
-    addResult(results, {
-      type: "locale-links",
-      source: label,
-      target: urlPath,
-      expected: "canonical & bidirectional hreflang",
-      actual: check.ok ? "ok" : "mismatch",
-      result: check.ok ? "PASS" : "FAIL",
-      detail: check.detail,
-    });
+  const staticLocalePairs = [
+    ["home", "/", "/en/"],
+    ["about", "/about/", "/en/about/"],
+    ["privacy", "/privacy/", "/en/privacy/"],
+    ["search", "/search/", "/en/search/"],
+    ["posts", "/posts/", "/en/posts/"],
+    ["tags", "/tags/", "/en/tags/"],
+    ["archives", "/archives/", "/en/archives/"],
+  ];
+  for (const [label, jaPath, enPath] of staticLocalePairs) {
+    const expectedAlternates = {
+      ja: `${siteOrigin}${jaPath}`,
+      en: `${siteOrigin}${enPath}`,
+      "x-default": `${siteOrigin}${jaPath}`,
+    };
+    for (const [suffix, urlPath] of [
+      ["ja", jaPath],
+      ["en", enPath],
+    ]) {
+      const check = inspectLocaleMetadata({
+        urlPath,
+        expectedCanonical: `${siteOrigin}${urlPath}`,
+        expectedAlternates,
+      });
+      addResult(results, {
+        type: "locale-links",
+        source: `${suffix}-${label}`,
+        target: urlPath,
+        expected: "canonical & bidirectional hreflang",
+        actual: check.ok ? "ok" : "mismatch",
+        result: check.ok ? "PASS" : "FAIL",
+        detail: check.detail,
+      });
+    }
   }
 
   for (const translation of publishedTranslations) {

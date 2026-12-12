@@ -21,6 +21,8 @@ export default {
     editPage: "Edit page",
     previousPost: "Previous Post",
     nextPost: "Next Post",
+    translatedFromJapanese:
+      "Translated from Japanese (originally published {{date}})",
   },
   pagination: {
     prev: "Prev",
@@ -36,7 +38,7 @@ export default {
   footer: {
     copyright: "Copyright",
     allRightsReserved: "All rights reserved.",
-    privacy: "Privacy policy (Japanese)",
+    privacy: "Privacy policy",
   },
   pages: {
     tagTitle: "Tag",
@@ -53,6 +55,10 @@ export default {
 
     searchTitle: "Search",
     searchDesc: "Search any article ...",
+    searchDevModeTitle: "Development mode:",
+    searchDevModeDesc:
+      "Search is disabled in development so stale indexes are not shown.",
+    searchDevModeHint: "Preview the production build to test search:",
   },
   a11y: {
     skipToContent: "Skip to content",

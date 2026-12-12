@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="534" viewBox="0 0 680 534" role="img" aria-labelledby="title">
+<title id="title">Travel agent: one error propagates to later turns</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker></defs>
+<rect width="680" height="534" rx="16" fill="#f8fafc"/>
+<g font-family="system-ui, sans-serif" text-anchor="middle">
+<text x="340" y="34" font-size="18" font-weight="700" fill="#0f172a">Travel agent: one error propagates to later turns</text>
+
+<rect x="30" y="56" width="620" height="66" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340" y="83" font-size="18" font-weight="600" fill="#0f172a">Turn 1 · Check destination</text>
+<text x="340" y="106" font-size="15" fill="#334155">OK</text>
+<path d="M340 124V142" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="148" width="620" height="66" rx="8" fill="#dbeafe" stroke="#94a3b8"/>
+<text x="340" y="175" font-size="18" font-weight="600" fill="#0f172a">Turn 2 · Pass date to tool</text>
+<text x="340" y="198" font-size="15" fill="#334155">Root Cause: wrong date parameter</text>
+<path d="M340 216V234" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="240" width="620" height="66" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340" y="267" font-size="18" font-weight="600" fill="#0f172a">Turn 3 · Search hotels</text>
+<text x="340" y="290" font-size="15" fill="#334155">Cascade: searched with wrong date</text>
+<path d="M340 308V326" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="332" width="620" height="66" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340" y="359" font-size="18" font-weight="600" fill="#0f172a">Turn 4 · Build itinerary</text>
+<text x="340" y="382" font-size="15" fill="#334155">Cascade: carries over wrong search results</text>
+<path d="M340 400V418" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="424" width="620" height="66" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+<text x="340" y="451" font-size="18" font-weight="600" fill="#0f172a">Turn 5 · Reply to user</text>
+<text x="340" y="474" font-size="15" fill="#334155">Cascade: returns an incorrect itinerary</text>
+</g></svg>

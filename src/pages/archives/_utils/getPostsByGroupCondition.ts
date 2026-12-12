@@ -3,11 +3,10 @@ import type { CollectionEntry } from "astro:content";
 type GroupKey = string | number | symbol;
 type GroupFunction<T> = (item: T, index?: number) => GroupKey;
 
-export function getPostsByGroupCondition(
-  posts: CollectionEntry<"posts">[],
-  groupFunction: GroupFunction<CollectionEntry<"posts">>
-) {
-  const result: Record<GroupKey, CollectionEntry<"posts">[]> = {};
+export function getPostsByGroupCondition<
+  T extends CollectionEntry<"posts" | "translations">,
+>(posts: T[], groupFunction: GroupFunction<T>) {
+  const result: Record<GroupKey, T[]> = {};
 
   for (let i = 0; i < posts.length; i++) {
     const item = posts[i];
