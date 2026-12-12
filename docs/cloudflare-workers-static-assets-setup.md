@@ -43,9 +43,12 @@ Leave it unset for preview builds if preview traffic should not be collected.
 ## First Deployment Checks
 
 - `/` returns 200.
+- `/en/` returns 200.
 - `/rss.xml` returns 200.
+- `/en/rss.xml` returns 200.
 - `/sitemap-index.xml` returns 200.
 - A representative article URL such as `/2021/09/12/proxmox-introduction/` returns 200.
+- A representative English translation URL such as `/en/2026/07/06/hugo-to-astro-with-ai-agent/` returns 200.
 - `/index.xml` redirects to `/rss.xml`.
 - A legacy `/post/YYYY/MM/DD/:slug/` URL redirects to the matching canonical article URL.
 - Article pages with `ogImage` render the image under the title.

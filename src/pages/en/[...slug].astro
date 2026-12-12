@@ -1,0 +1,12 @@
+---
+import PostPage from "@/components/PostPage.astro";
+import { getPostRoutes, type PostPageProps } from "@/utils/getPostRoutes";
+
+export function getStaticPaths() {
+  return getPostRoutes("en");
+}
+
+type Props = PostPageProps;
+---
+
+<PostPage {...Astro.props} />

@@ -1,5 +1,5 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
-import { BLOG_PATH } from "@/content.config";
+import { BLOG_PATH, TRANSLATIONS_PATH } from "@/content.config";
 import { slugifyStr } from "./slugify";
 import config from "@/config";
 
@@ -7,6 +7,7 @@ function getPostPathSegments(filePath: string | undefined): string[] {
   return (
     filePath
       ?.replace(BLOG_PATH, "")
+      .replace(TRANSLATIONS_PATH, "")
       .split("/")
       .filter(path => path !== "")
       .filter(path => !path.startsWith("_"))

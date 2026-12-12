@@ -161,3 +161,63 @@ test("leaves non-table elements untouched", () => {
   assert.equal(tree.children.length, 1);
   assert.equal(tree.children[0], paragraph);
 });
+
+test("uses English aria-label for translation source paths", () => {
+  const tree = {
+    type: "root",
+    children: [
+      {
+        type: "element",
+        tagName: "table",
+        properties: {},
+        children: [],
+      },
+    ],
+  };
+
+  rehypeTableScroll()(tree, {
+    path: "/repo/src/content/translations/2026/09/22/harness-engineering.md",
+  });
+
+  assert.equal(tree.children[0].properties.ariaLabel, "Scrollable table");
+});
+
+test("uses English aria-label when frontmatter lang is en", () => {
+  const tree = {
+    type: "root",
+    children: [
+      {
+        type: "element",
+        tagName: "table",
+        properties: {},
+        children: [],
+      },
+    ],
+  };
+
+  rehypeTableScroll()(tree, {
+    data: { astro: { frontmatter: { lang: "en" } } },
+  });
+
+  assert.equal(tree.children[0].properties.ariaLabel, "Scrollable table");
+});
+
+test("keeps Japanese aria-label for Japanese post source paths", () => {
+  const tree = {
+    type: "root",
+    children: [
+      {
+        type: "element",
+        tagName: "table",
+        properties: {},
+        children: [],
+      },
+    ],
+  };
+
+  rehypeTableScroll()(tree, {
+    path: "/repo/src/content/posts/2026/09/22/harness-engineering.md",
+  });
+
+  assert.equal(tree.children[0].properties.ariaLabel, "スクロール可能な表");
+});

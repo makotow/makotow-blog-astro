@@ -25,7 +25,12 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
-<Layout>
+<Layout
+  alternates={{
+    ja: getRelativeLocaleUrl("ja", ""),
+    en: getRelativeLocaleUrl("en", ""),
+  }}
+>
   <Header />
   <main
     id="main-content"

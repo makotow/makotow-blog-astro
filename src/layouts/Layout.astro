@@ -9,22 +9,29 @@ type Props = {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: "website" | "article";
   canonicalURL?: string;
   lang?: "ja" | "en";
+  alternates?: Record<"ja" | "en", string>;
 };
 
 const { site } = config;
 
 const {
+  alternates,
   title = site.title,
   description = site.description,
   ogImage = resolveDefaultOgImagePath(config),
+  ogType = "website",
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   lang = Astro.currentLocale === "en" ? "en" : site.lang,
 } = Astro.props;
 
 const socialImageURL = new URL(ogImage, Astro.site ?? Astro.url);
-const rssHref = getAssetPath("rss.xml");
+const isEnglishRoute = Astro.currentLocale === "en";
+const rssHref = getAssetPath(isEnglishRoute ? "en/rss.xml" : "rss.xml");
+const rssTitle = isEnglishRoute ? `${site.title} (English)` : site.title;
+const ogLocale = lang === "en" ? "en_US" : "ja_JP";
 ---
 
 <!doctype html>
@@ -38,6 +45,24 @@ const rssHref = getAssetPath("rss.xml");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={getAssetPath("favicon.svg")} />
     <link rel="canonical" href={canonicalURL} />
+    {
+      alternates && (
+        <>
+          {Object.entries(alternates).map(([language, path]) => (
+            <link
+              rel="alternate"
+              hreflang={language}
+              href={new URL(path, Astro.site)}
+            />
+          ))}
+          <link
+            rel="alternate"
+            hreflang="x-default"
+            href={new URL(alternates.ja, Astro.site)}
+          />
+        </>
+      )
+    }
     <meta name="generator" content={Astro.generator} />
 
     <!-- Primary meta -->
@@ -48,7 +73,16 @@ const rssHref = getAssetPath("rss.xml");
     <link rel="sitemap" href={getAssetPath("sitemap-index.xml")} />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale} />
+    {
+      alternates && (
+        <meta
+          property="og:locale:alternate"
+          content={lang === "en" ? "ja_JP" : "en_US"}
+        />
+      )
+    }
     <meta property="og:site_name" content={site.title} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -66,7 +100,7 @@ const rssHref = getAssetPath("rss.xml");
     <link
       rel="alternate"
       type="application/rss+xml"
-      title={site.title}
+      title={rssTitle}
       href={new URL(rssHref, Astro.site)}
     />
 

@@ -7,7 +7,9 @@ import { isPostEligible } from "./publicationTime";
  * - Production excludes drafts and posts whose publication instant has not arrived.
  * - Development includes valid drafts and future posts for author preview.
  */
-export function postFilter({ data }: CollectionEntry<"posts">) {
+export function postFilter({
+  data,
+}: CollectionEntry<"posts" | "translations">) {
   return isPostEligible({
     draft: data.draft,
     pubDatetime: data.pubDatetime,

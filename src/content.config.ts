@@ -11,6 +11,7 @@ import {
 } from "@/utils/contentMetadata";
 
 export const BLOG_PATH = "src/content/posts";
+export const TRANSLATIONS_PATH = "src/content/translations";
 
 const httpsUrl = z.string().refine(isAbsoluteHttpsUrl, {
   message: "Must be an absolute HTTPS URL",
@@ -27,27 +28,31 @@ const timezone = z.string().refine(isIanaTimezone, {
 });
 const lang = z.enum(SUPPORTED_CONTENT_LANGUAGES).default("ja");
 
-const posts = defineCollection({
-  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${BLOG_PATH}` }),
-  schema: ({ image }) =>
-    z.object({
-      author: z.string().default(config.site.author),
-      pubDatetime: z.coerce.date(),
-      modDatetime: z.coerce.date().optional().nullable(),
-      title: z.string(),
-      featured: z.boolean().optional(),
-      draft: z.boolean().optional(),
-      tags: z.array(z.string()).default(["others"]),
-      categories: z.array(z.string()).optional(),
-      aliases: aliases.optional(),
-      ogImage: image().or(httpsUrl).optional(),
-      description: z.string(),
-      canonicalURL: httpsUrl.optional(),
-      hideEditPost: z.boolean().optional(),
-      timezone: timezone.optional(),
-      lang,
-    }),
-});
+const postCollection = (base: string, english = false) =>
+  defineCollection({
+    loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: `./${base}` }),
+    schema: ({ image }) =>
+      z.object({
+        author: z.string().default(config.site.author),
+        pubDatetime: z.coerce.date(),
+        modDatetime: z.coerce.date().optional().nullable(),
+        title: z.string(),
+        featured: z.boolean().optional(),
+        draft: z.boolean().optional(),
+        tags: z.array(z.string()).default(["others"]),
+        categories: z.array(z.string()).optional(),
+        aliases: aliases.optional(),
+        ogImage: image().or(httpsUrl).optional(),
+        description: z.string(),
+        canonicalURL: httpsUrl.optional(),
+        hideEditPost: z.boolean().optional(),
+        timezone: timezone.optional(),
+        lang: english ? z.literal("en").default("en") : lang,
+      }),
+  });
+
+const posts = postCollection(BLOG_PATH);
+const translations = postCollection(TRANSLATIONS_PATH, true);
 
 const pages = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/pages" }),
@@ -61,4 +66,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { posts, pages };
+export const collections = { posts, pages, translations };

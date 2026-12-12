@@ -14,6 +14,7 @@ const t = useTranslations(locale);
     <div class="post-layout flex items-center justify-start">
       <LinkButton
         id="back-button"
+        data-use-history={locale !== "en" ? "true" : undefined}
         href={getRelativeLocaleUrl(locale, "")}
         class="focus-outline hover:text-foreground/75 -ms-2 mt-8 mb-2"
       >
@@ -31,7 +32,7 @@ const t = useTranslations(locale);
 
     const backUrl = sessionStorage.getItem("backUrl");
 
-    if (backUrl && backButton) {
+    if (backUrl && backButton?.dataset.useHistory) {
       backButton.href = backUrl;
     }
   }

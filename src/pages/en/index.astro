@@ -1,0 +1,63 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import IconRss from "@/assets/icons/IconRss.svg";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Card from "@/components/Card.astro";
+import { getEnglishPosts } from "@/utils/getPostRoutes";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
+
+const description =
+  "Engineering notes on cloud infrastructure, AI agents, and running production systems.";
+const posts = await getEnglishPosts();
+const alternates = {
+  ja: getRelativeLocaleUrl("ja", ""),
+  en: getRelativeLocaleUrl("en", ""),
+};
+---
+
+<Layout
+  title={`English articles | ${config.site.title}`}
+  {description}
+  {alternates}
+>
+  <Header />
+  <main id="main-content" class="app-layout">
+    <section class="border-border border-b pt-8 pb-6">
+      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
+        {config.site.title}
+      </h1>
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href={getAssetPath("en/rss.xml")}
+        class="inline-block"
+        aria-label="RSS Feed (English)"
+        title="RSS Feed (English)"
+      >
+        <IconRss
+          width={20}
+          height={20}
+          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
+        />
+        <span class="sr-only">RSS Feed (English)</span>
+      </a>
+      <p>{description}</p>
+      <p class="mt-2">
+        I'm makotow, an architect who helps organizations in regulated
+        industries adopt cloud infrastructure and AI. This blog reflects my
+        personal views.
+      </p>
+    </section>
+
+    <section class="pt-8 pb-6">
+      <h2 class="text-2xl font-semibold tracking-wide">English articles</h2>
+      <ul>
+        {posts.map(post => <Card variant="h3" {...post} />)}
+      </ul>
+    </section>
+  </main>
+  <Footer />
+</Layout>

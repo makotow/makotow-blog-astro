@@ -8,12 +8,14 @@ import { postFilter } from "./postFilter";
  *
  * Note: filtering respects drafts and scheduled posts via `postFilter()`.
  */
-export function getSortedPosts(posts: CollectionEntry<"posts">[]) {
-  return posts
-    .filter(postFilter)
-    .sort(
-      (a, b) =>
-        Math.floor(new Date(b.data.pubDatetime).getTime() / 1000) -
-        Math.floor(new Date(a.data.pubDatetime).getTime() / 1000)
-    );
+export function getSortedPosts<
+  T extends CollectionEntry<"posts" | "translations">,
+>(posts: T[]) {
+  return posts.filter(postFilter).sort((a, b) => {
+    const timeDiff =
+      Math.floor(new Date(b.data.pubDatetime).getTime() / 1000) -
+      Math.floor(new Date(a.data.pubDatetime).getTime() / 1000);
+    if (timeDiff !== 0) return timeDiff;
+    return (b.filePath ?? b.id).localeCompare(a.filePath ?? a.id, "en");
+  });
 }

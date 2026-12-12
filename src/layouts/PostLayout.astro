@@ -8,6 +8,7 @@ type Props = {
   ogImage?: string;
   canonicalURL?: string;
   lang?: "ja" | "en";
+  alternates?: Record<"ja" | "en", string>;
   pubDatetime?: Date;
   modDatetime?: Date | null;
 };
@@ -19,15 +20,27 @@ const {
   description,
   ogImage,
   canonicalURL,
+  alternates,
   lang,
   pubDatetime,
   modDatetime,
 } = Astro.props;
 
+const resolvedLang = lang ?? (Astro.currentLocale === "en" ? "en" : site.lang);
+const resolvedCanonical =
+  canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: title ?? site.title,
+  ...(description && { description }),
+  inLanguage: resolvedLang,
+  url: resolvedCanonical,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": resolvedCanonical,
+  },
   image: ogImage,
   ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
   ...(modDatetime && { dateModified: modDatetime.toISOString() }),
@@ -41,11 +54,16 @@ const structuredData = {
 };
 ---
 
-<Layout {title} {description} {ogImage} {canonicalURL} {lang}>
+<Layout
+  {title}
+  {description}
+  {ogImage}
+  ogType="article"
+  {canonicalURL}
+  {lang}
+  {alternates}
+>
   <Fragment slot="head">
-    <!-- Override og:type for article pages -->
-    <meta property="og:type" content="article" />
-
     {
       pubDatetime && (
         <meta

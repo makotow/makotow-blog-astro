@@ -5,7 +5,7 @@ import Datetime from "./Datetime.astro";
 
 type Props = {
   variant?: "h2" | "h3";
-} & CollectionEntry<"posts">;
+} & CollectionEntry<"posts" | "translations">;
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 

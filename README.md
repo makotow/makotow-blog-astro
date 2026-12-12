@@ -80,6 +80,7 @@ The GitHub Actions CI workflow runs:
 - `npm ci`
 - `npm run format:check`
 - `npm run lint`
+- `npm test`
 - `npm run build`
 - `npm run verify:migration`
 - `npm run review:content`
@@ -112,3 +113,29 @@ See `AGENTS.md` for the operational rules used by coding agents.
 Repository-local implementation tasks are tracked in
 [`docs/issues/`](docs/issues/README.md). Each issue is scoped so a coding agent
 can implement and verify it independently.
+
+## English editions
+
+The English landing page at `/en/` introduces the blog, provides an English RSS
+feed at `/en/rss.xml`, and lists translated articles. The header links to each
+language's home page, and each translated article links directly to the other
+edition.
+
+For a new translation, place the Markdown file in
+`src/content/translations/YYYY/MM/DD/` with the same filename as its Japanese
+source in `src/content/posts/`. The directory date determines the URL
+(`/en/YYYY/MM/DD/:slug/`). Set `pubDatetime` to the intended publication time
+of the English edition. The build lists the translation and emits canonical,
+`hreflang` (`ja`, `en`, `x-default`), and sitemap `xhtml:link` alternates when
+both editions are eligible for publication.
+
+Notes on frontmatter, search, and verification:
+
+- `tags`, `featured`, and `aliases` in translation frontmatter are currently
+  unused on `/en/` pages and `_redirects` (the schema is shared with `posts`).
+- Client-side Pagefind search currently indexes Japanese pages only until an
+  `/en/search/` page is added.
+- Run `npm test`, `npm run build`, `npm run verify:migration`,
+  `npm run review:content`, `npm run verify:links`, and `npm run lhci` before
+  release to verify local assets, English RSS, canonical/alternate links, and
+  Lighthouse thresholds across both locales.

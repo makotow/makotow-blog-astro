@@ -184,6 +184,19 @@
     }
   }
 
+  html:lang(en) .app-prose {
+    font-feature-settings: normal;
+    line-break: auto;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    p,
+    ol,
+    ul {
+      line-height: 1.7;
+    }
+  }
+
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
     @apply outline-border flex border bg-(--shiki-light-bg) text-(--shiki-light) [&_span]:text-(--shiki-light);
