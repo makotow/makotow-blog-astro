@@ -86,7 +86,7 @@ export default defineConfig({
       rehypePlugins: [rehypeCallouts, rehypeTableScroll],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: "min-light", dark: "vitesse-dark" },
       defaultColor: false,
       wrap: false,
       transformers: [
