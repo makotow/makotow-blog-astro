@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="410" viewBox="0 0 840 410" role="img" aria-labelledby="title desc">
+  <title id="title">通知欠落時の検知遅延とp95の死角（60秒間隔・一斉確認の例）</title>
+  <desc id="desc">通知が正常に届いた99件は完了と同時に遅延0秒で検知されるため、遅延を昇順に並べた95番目（p95）も0秒になる。一方、通知が欠落した0番は501秒で完了してから次の定期確認である540秒まで39秒間待たされる。整数秒モデルの最悪遅延は60秒間隔で59秒、30秒間隔で29秒だが、連続時間の実環境では定期確認直後の完了でほぼ間隔いっぱい待つ。</desc>
+  <defs>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-red-l" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+      <path d="M7 0L0 3.5L7 7" fill="#b91c1c"/>
+    </marker>
+    <marker id="arrow-red-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0L7 3.5L0 7" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="840" height="410" rx="16" fill="#f8fafc"/>
+
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif" fill="#0f172a">
+    <text x="420" y="34" text-anchor="middle" font-size="18" font-weight="700">通知欠落時の検知遅延とp95の死角（60秒間隔・一斉確認の例）</text>
+
+    <!-- Lane 1: Normal 99 jobs -->
+    <rect x="28" y="54" width="784" height="96" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.8"/>
+    <text x="48" y="79" font-size="14" font-weight="700" fill="#134e4a">正常に通知が届いた99件</text>
+
+    <rect x="48" y="94" width="112" height="38" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="104" y="118" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">ジョブ完了</text>
+
+    <path d="M162 113H198" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+    <rect x="202" y="94" width="136" height="38" rx="8" fill="#ffffff" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="270" y="118" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">完了通知を受信</text>
+
+    <path d="M340 113H376" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-teal)"/>
+
+    <rect x="380" y="94" width="174" height="38" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="467" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#134e4a">次処理へ（遅延 0秒）</text>
+
+    <rect x="576" y="72" width="216" height="60" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+    <text x="684" y="97" text-anchor="middle" font-size="12" fill="#334155">遅延を昇順に並べると</text>
+    <text x="684" y="119" text-anchor="middle" font-size="13.5" font-weight="700" fill="#115e59">95番目（p95）も 0秒</text>
+
+    <!-- Lane 2: Lost notification (job 0) -->
+    <rect x="28" y="166" width="784" height="134" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>
+    <text x="48" y="191" font-size="14" font-weight="700" fill="#78350f">通知が欠落した1件（0番ジョブ）</text>
+    <text x="792" y="191" text-anchor="end" font-size="12" font-weight="600" fill="#991b1b">p95には表れないテール遅延</text>
+
+    <!-- Timeline base -->
+    <line x1="76" y1="240" x2="764" y2="240" stroke="#94a3b8" stroke-width="2.5"/>
+
+    <!-- Highlight wait span between 501s (x=310) and 540s (x=661) at 9 px/s -->
+    <rect x="310" y="231" width="351" height="18" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.2"/>
+    <line x1="316" y1="221" x2="655" y2="221" stroke="#b91c1c" stroke-width="1.8" marker-start="url(#arrow-red-l)" marker-end="url(#arrow-red-r)"/>
+    <rect x="372" y="203" width="226" height="24" rx="5" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+    <text x="485" y="219" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991b1b">39秒の待ち時間（未検知）</text>
+
+    <!-- Tick 480s (x=121, exact 9 px/s scale relative to 501s/540s) -->
+    <circle cx="121" cy="240" r="6" fill="#64748b"/>
+    <text x="121" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">480秒</text>
+    <text x="121" y="282" text-anchor="middle" font-size="11.5" fill="#475569">定期確認（実行中）</text>
+
+    <!-- Tick 501s (x=310) -->
+    <circle cx="310" cy="240" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/>
+    <text x="310" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">501秒</text>
+    <text x="310" y="282" text-anchor="middle" font-size="11.5" font-weight="600" fill="#991b1b">0番完了・通知欠落 ×</text>
+
+    <!-- Tick 540s (x=661) -->
+    <circle cx="661" cy="240" r="7" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+    <text x="661" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">540秒</text>
+    <text x="661" y="282" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400e">次の定期確認でようやく検知</text>
+
+    <!-- Bottom takeaway box -->
+    <rect x="28" y="316" width="784" height="76" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+
+    <rect x="44" y="328" width="366" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="227" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">整数秒モデルの上限（100試行の最大）</text>
+    <text x="227" y="370" text-anchor="middle" font-size="12" fill="#334155">60秒間隔 → 最大59秒 ／ 30秒間隔 → 最大29秒</text>
+
+    <rect x="426" y="328" width="370" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="611" y="349" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">実環境（連続時間）の最悪ケース</text>
+    <text x="611" y="370" text-anchor="middle" font-size="12" fill="#334155">確認直後の完了で約60秒／約30秒待ち、余裕がほぼない</text>
+  </g>
+</svg>
