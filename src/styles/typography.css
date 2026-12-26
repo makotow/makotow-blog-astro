@@ -197,6 +197,10 @@
     }
   }
 
+  html[data-theme="dark"] .app-prose img {
+    filter: brightness(0.92) contrast(1.02);
+  }
+
   /* ===== Code Blocks & Syntax Highlighting ===== */
   .astro-code {
     @apply outline-border flex border bg-(--shiki-light-bg) text-(--shiki-light) [&_span]:text-(--shiki-light);

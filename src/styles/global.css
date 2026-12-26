@@ -3,13 +3,22 @@
 @import "./typography.css";
 @import "rehype-callouts/theme/obsidian";
 
+.dark .callout {
+  mix-blend-mode: normal;
+  background-color: color-mix(
+    in srgb,
+    var(--rc-color-dark, var(--rc-color-default)) 12%,
+    transparent
+  );
+}
+
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @layer base {
   * {
     @apply border-border outline-accent/75;
     scrollbar-width: auto;
-    scrollbar-color: var(--color-muted) transparent;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
   }
   a,
   button {

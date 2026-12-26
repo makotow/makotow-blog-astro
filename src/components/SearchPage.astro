@@ -181,4 +181,26 @@ const t = useTranslations(locale);
       font-family: system-ui;
     }
   }
+
+  html[data-theme="dark"] #pagefind-search {
+    input {
+      border-color: var(--input-border, #6d6860);
+    }
+
+    input::placeholder {
+      color: var(--muted-foreground);
+      opacity: 1;
+    }
+
+    .pagefind-ui__button {
+      border-color: var(--input-border, #6d6860);
+    }
+
+    mark {
+      background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+      color: var(--foreground);
+      border-radius: 2px;
+      padding-inline: 2px;
+    }
+  }
 </style>

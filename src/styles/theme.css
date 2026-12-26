@@ -16,6 +16,7 @@
 /* Light theme values */
 :root,
 [data-theme="light"] {
+  color-scheme: light;
   --background: #fdfdfd;
   --foreground: #282728;
   --accent: #006cac;
@@ -23,15 +24,48 @@
   --muted: #e6e6e6;
   --muted-foreground: #6b7280;
   --border: #ece9e9;
+  --scrollbar-thumb: var(--muted);
 }
 
-/* Dark theme values */
+/* Dark theme values (Warm Neutral Charcoal) */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  color-scheme: dark;
+  --background: #1a1917;
+  --foreground: #dedbd4;
+  --accent: #78b7e8;
+  --accent-foreground: #141311;
+  --muted: #292724;
+  --muted-foreground: #a09b92;
+  --border: #393632;
+  --scrollbar-thumb: #6d6860;
+  --input-border: #6d6860;
+
+  /* AA-compliant dark overrides for rehype-callouts/theme/obsidian */
+  --callout-note-color-dark: #78b7e8;
+  --callout-info-color-dark: #78b7e8;
+  --callout-todo-color-dark: #78b7e8;
+  --callout-abstract-color-dark: #67c9b8;
+  --callout-summary-color-dark: #67c9b8;
+  --callout-tldr-color-dark: #67c9b8;
+  --callout-tip-color-dark: #67c9b8;
+  --callout-hint-color-dark: #67c9b8;
+  --callout-important-color-dark: #67c9b8;
+  --callout-success-color-dark: #80b872;
+  --callout-check-color-dark: #80b872;
+  --callout-done-color-dark: #80b872;
+  --callout-question-color-dark: #e0a554;
+  --callout-help-color-dark: #e0a554;
+  --callout-faq-color-dark: #e0a554;
+  --callout-warning-color-dark: #e0a554;
+  --callout-attention-color-dark: #e0a554;
+  --callout-caution-color-dark: #e0a554;
+  --callout-failure-color-dark: #e8847c;
+  --callout-missing-color-dark: #e8847c;
+  --callout-fail-color-dark: #e8847c;
+  --callout-danger-color-dark: #e8847c;
+  --callout-error-color-dark: #e8847c;
+  --callout-bug-color-dark: #e8847c;
+  --callout-example-color-dark: #bfa0e8;
+  --callout-quote-color-dark: #a09b92;
+  --callout-cite-color-dark: #a09b92;
 }
