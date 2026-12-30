@@ -23,7 +23,12 @@
     "test": "node --test scripts/tests/*.test.mjs",
     "lhci": "npm run lhci:desktop && npm run lhci:mobile",
     "lhci:desktop": "lhci autorun --config=lighthouserc.cjs",
-    "lhci:mobile": "lhci autorun --config=lighthouserc.mobile.cjs"
+    "lhci:mobile": "lhci autorun --config=lighthouserc.mobile.cjs",
+    "research:sync": "node scripts/research.mjs sync",
+    "research:list": "node scripts/research.mjs list",
+    "research:show": "node scripts/research.mjs show",
+    "research:status": "node scripts/research.mjs status",
+    "research:start": "node scripts/research.mjs start"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.1",
