@@ -114,6 +114,20 @@ Repository-local implementation tasks are tracked in
 [`docs/issues/`](docs/issues/README.md). Each issue is scoped so a coding agent
 can implement and verify it independently.
 
+### Import a Japanese draft
+
+With Node.js 26 and `npm ci`, place the Markdown source in
+`../article-work/<slug>/draft.md`. Preview the destination before writing:
+
+```sh
+npm run import:draft -- example-post
+npm run import:draft -- example-post --write
+```
+
+Only `--write` creates a new draft. Existing articles are never overwritten.
+See the [draft workflow](docs/research-drafts.md) for the required frontmatter,
+conflict handling and publication checks. Import tests run with `npm test`.
+
 ## English editions
 
 The English edition lives under `/en/`, with a landing page (`/en/`), paginated

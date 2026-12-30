@@ -12,6 +12,7 @@
     "deploy": "wrangler deploy --no-autoconfig",
     "sync": "ASTRO_TELEMETRY_DISABLED=1 astro sync",
     "astro": "ASTRO_TELEMETRY_DISABLED=1 astro",
+    "import:draft": "node scripts/import-draft.mjs",
     "migrate:hugo": "node scripts/migrate-hugo-content.mjs",
     "verify:migration": "node scripts/verify-migration.mjs",
     "verify:links": "node scripts/verify-internal-links.mjs",
@@ -56,6 +57,7 @@
     "prettier-plugin-tailwindcss": "^0.8.0",
     "typescript": "^6.0.3",
     "vite": "^8.3.0",
-    "wrangler": "^4.107.0"
+    "wrangler": "^4.107.0",
+    "yaml": "^2.9.0"
   }
 }
