@@ -114,6 +114,14 @@ Repository-local implementation tasks are tracked in
 [`docs/issues/`](docs/issues/README.md). Each issue is scoped so a coding agent
 can implement and verify it independently.
 
+### Research candidates
+
+Run `npm run research:sync` to ingest daily reports from `../research/sources/`.
+Use `npm run research:list -- --status candidate` to find an idea, then
+`npm run research:show -- <ID>` and `npm run research:start -- <ID> --slug <slug>`
+to prepare a private writing directory. See the [research workflow](docs/research-drafts.md)
+for Drive input, status tracking, and duplicate detection.
+
 ### Import a Japanese draft
 
 With Node.js 26 and `npm ci`, place the Markdown source in
