@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="390" viewBox="0 0 760 390" role="img" aria-labelledby="title desc">
+  <title id="title">まとめは早く始まるが、全体は遅くなる（p95）</title>
+  <desc id="desc">模擬実験のp95。まとめの開始待ちは、制限なし26.1秒、上限16で12.3秒、上限8で0.5秒、上限4で0.3秒、最大量で予約0.3秒。全体の時間は順に89.0秒、100.1秒、157.3秒、415.5秒、402.9秒。左右で横軸の縮尺は異なる。</desc>
+  <defs>
+    <marker id="a-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#0f766e"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b45309"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b91c1c"/></marker>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="390" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif">
+    <text x="380" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">まとめは早く始まるが、全体は遅くなる（p95）</text>
+    <text x="136" y="78" font-size="16" font-weight="700" fill="#0f172a">まとめの開始待ち</text>
+    <line x1="136" y1="92" x2="136" y2="332" stroke="#64748b" stroke-width="1"/>
+    <text x="136" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">0</text>
+    <line x1="212.667" y1="92" x2="212.667" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="212.667" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">10</text>
+    <line x1="289.333" y1="92" x2="289.333" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="289.333" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">20</text>
+    <line x1="366" y1="92" x2="366" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="366" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">30</text>
+    <path d="M136 104H332.1Q336.1 104 336.1 108.0V124.0Q336.1 128 332.1 128H136Z" fill="#008060"/>
+    <text x="344.1" y="122" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">26.1秒</text>
+    <path d="M136 150H226.3Q230.3 150 230.3 154.0V170.0Q230.3 174 226.3 174H136Z" fill="#008060"/>
+    <text x="238.3" y="168" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">12.3秒</text>
+    <path d="M136 196H137.9Q139.8 196 139.8 197.9V218.1Q139.8 220 137.9 220H136Z" fill="#008060"/>
+    <text x="147.833" y="214" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">0.5秒</text>
+    <path d="M136 242H137.2Q138.3 242 138.3 243.2V264.9Q138.3 266 137.2 266H136Z" fill="#008060"/>
+    <text x="146.3" y="260" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">0.3秒</text>
+    <path d="M136 288H137.2Q138.3 288 138.3 289.1V310.9Q138.3 312 137.2 312H136Z" fill="#008060"/>
+    <text x="146.3" y="306" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">0.3秒</text>
+    <text x="440" y="78" font-size="16" font-weight="700" fill="#0f172a">全体の時間（入口の待ちを含む）</text>
+    <line x1="440" y1="92" x2="440" y2="332" stroke="#64748b" stroke-width="1"/>
+    <text x="440" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">0</text>
+    <line x1="516.667" y1="92" x2="516.667" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="516.667" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">150</text>
+    <line x1="593.333" y1="92" x2="593.333" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="593.333" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">300</text>
+    <line x1="670" y1="92" x2="670" y2="332" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="670" y="352" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">450</text>
+    <path d="M440 104H481.5Q485.5 104 485.5 108.0V124.0Q485.5 128 481.5 128H440Z" fill="#b45309"/>
+    <text x="493.489" y="122" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">89.0秒</text>
+    <path d="M440 150H487.2Q491.2 150 491.2 154.0V170.0Q491.2 174 487.2 174H440Z" fill="#b45309"/>
+    <text x="499.162" y="168" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">100.1秒</text>
+    <path d="M440 196H516.4Q520.4 196 520.4 200.0V216.0Q520.4 220 516.4 220H440Z" fill="#b45309"/>
+    <text x="528.398" y="214" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">157.3秒</text>
+    <path d="M440 242H648.4Q652.4 242 652.4 246.0V262.0Q652.4 266 648.4 266H440Z" fill="#b45309"/>
+    <text x="660.367" y="260" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">415.5秒</text>
+    <path d="M440 288H641.9Q645.9 288 645.9 292.0V308.0Q645.9 312 641.9 312H440Z" fill="#b45309"/>
+    <text x="653.927" y="306" font-size="15" font-weight="600" fill="#0f172a" paint-order="stroke" stroke="#f8fafc" stroke-width="4" stroke-linejoin="round">402.9秒</text>
+    <text x="126" y="122" text-anchor="end" font-size="15" font-weight="600" fill="#334155">制限なし</text>
+    <text x="126" y="168" text-anchor="end" font-size="15" font-weight="600" fill="#334155">上限16</text>
+    <text x="126" y="214" text-anchor="end" font-size="15" font-weight="600" fill="#334155">上限8</text>
+    <text x="126" y="260" text-anchor="end" font-size="15" font-weight="600" fill="#334155">上限4</text>
+    <text x="126" y="306" text-anchor="end" font-size="15" font-weight="600" fill="#334155">最大量で予約</text>
+    <text x="380" y="376" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">単位は秒。模擬実験の値で、左右の横軸は縮尺が異なる</text>
+  </g>
+</svg>

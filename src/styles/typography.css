@@ -149,8 +149,8 @@
           white-space: nowrap;
         }
 
-        th:nth-child(2),
-        td:nth-child(2) {
+        th:nth-child(2):not([align="right"]),
+        td:nth-child(2):not([align="right"]) {
           min-width: 9.5rem;
         }
       }
@@ -171,7 +171,11 @@
     }
 
     details:not(.callout) {
-      @apply text-foreground inline-block cursor-pointer select-none [&_p]:hidden [&_ul]:my-0!;
+      @apply text-foreground my-4 block w-full max-w-full [&_p:empty]:hidden [&_ul]:my-0!;
+    }
+
+    details:not(.callout) > summary {
+      @apply cursor-pointer select-none;
     }
 
     summary {
