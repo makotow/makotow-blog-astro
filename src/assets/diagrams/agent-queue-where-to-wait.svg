@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="500" viewBox="0 0 760 500" role="img" aria-labelledby="title desc">
+  <title id="title">同じ6件を、どこで待たせるか</title>
+  <desc id="desc">制限なしでは6件すべてがサーバーに入り、他タスク（2〜6）で推論サーバーのKVキャッシュが埋まって1のまとめが入る空きがない。入口で待たせる場合は4〜6がメモリを使わずに入口で待ち、KVキャッシュ内の2・3の横に1のまとめが入る空きが残る。件数は説明用。</desc>
+  <defs>
+    <marker id="a-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#0f766e"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b45309"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b91c1c"/></marker>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="500" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif">
+    <text x="380" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">同じ6件を、どこで待たせるか</text>
+    <rect x="24" y="58" width="712" height="204" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6"/>
+    <text x="44" y="88" font-size="17" font-weight="700" fill="#991b1b">制限なし：6件すべてがサーバーの中に入る</text>
+    <rect x="272" y="106" width="304" height="138" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="286" y="130" font-size="15" font-weight="600" fill="#334155">推論サーバーのKVキャッシュ</text>
+    <rect x="24" y="276" width="712" height="204" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="44" y="306" font-size="17" font-weight="700" fill="#134e4a">入口で待たせる：上限を超えたタスクは外に並ぶ</text>
+    <rect x="272" y="324" width="304" height="138" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="286" y="348" font-size="15" font-weight="600" fill="#334155">推論サーバーのKVキャッシュ</text>
+    <text x="44" y="152" font-size="15" font-weight="600" fill="#334155">入口で待つタスク</text>
+    <text x="44" y="182" font-size="17" font-weight="700" fill="#0f172a">なし</text>
+    <rect x="286" y="144" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="310" y="192.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">2</text>
+    <rect x="341" y="144" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="365" y="192.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">3</text>
+    <rect x="396" y="144" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="420" y="192.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">4</text>
+    <rect x="451" y="144" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="475" y="192.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">5</text>
+    <rect x="506" y="144" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="530" y="192.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">6</text>
+    <rect x="592" y="144" width="128" height="84" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="656" y="180.96" text-anchor="middle" font-size="16" font-weight="600" fill="#991b1b">1のまとめ</text>
+    <text x="656" y="202.56" text-anchor="middle" font-size="16" font-weight="600" fill="#991b1b">空きがない</text>
+    <text x="44" y="370" font-size="15" font-weight="600" fill="#334155">入口で待つタスク</text>
+    <rect x="44" y="384" width="44" height="50" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="66" y="415.12" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">4</text>
+    <rect x="94" y="384" width="44" height="50" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="116" y="415.12" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">5</text>
+    <rect x="144" y="384" width="44" height="50" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="166" y="415.12" text-anchor="middle" font-size="17" font-weight="600" fill="#0f172a">6</text>
+    <text x="44" y="460" font-size="15" font-weight="600" fill="#134e4a">KVキャッシュは使わない</text>
+    <path d="M206 409H262" fill="none" stroke="#0f766e" stroke-width="2.2" marker-end="url(#a-teal)"/>
+    <rect x="286" y="362" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="310" y="410.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">2</text>
+    <rect x="341" y="362" width="48" height="84" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="365" y="410.12" text-anchor="middle" font-size="17" font-weight="600" fill="#78350f">3</text>
+    <rect x="404" y="362" width="156" height="84" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="482" y="398.96" text-anchor="middle" font-size="16" font-weight="600" fill="#134e4a">1のまとめ</text>
+    <text x="482" y="420.56" text-anchor="middle" font-size="16" font-weight="600" fill="#134e4a">すぐ始まる</text>
+  </g>
+</svg>

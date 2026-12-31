@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="330" viewBox="0 0 760 330" role="img" aria-labelledby="title desc">
+  <title id="title">2つの指標は、測っている範囲が違う</title>
+  <desc id="desc">タスクは受付、入口の待ち、計画、4つのワーカー、まとめの開始待ち、まとめの順に進む。全体の時間は受付から完了までで入口の待ちを含む。まとめの開始待ちは全ワーカーの完了から1文字目までで、入口の待ちを含まない。横幅は説明用で実測の比率ではない。</desc>
+  <defs>
+    <marker id="a-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#0f766e"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b45309"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b91c1c"/></marker>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="330" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif">
+    <text x="380" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">2つの指標は、測っている範囲が違う</text>
+    <text x="24" y="78" font-size="15" font-weight="600" fill="#334155">受付</text>
+    <text x="736" y="78" text-anchor="end" font-size="15" font-weight="600" fill="#334155">完了</text>
+    <rect x="24" y="90" width="150" height="104" rx="8" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/>
+    <text x="99" y="147.76" text-anchor="middle" font-size="16" font-weight="600" fill="#78350f">入口の待ち</text>
+    <rect x="180" y="90" width="78" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="219" y="147.76" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">計画</text>
+    <rect x="264" y="90" width="160" height="23" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="344" y="106.54" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">ワーカー1</text>
+    <rect x="264" y="117" width="138" height="23" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="333" y="133.54" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">ワーカー2</text>
+    <rect x="264" y="144" width="116" height="23" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="322" y="160.54" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">ワーカー3</text>
+    <rect x="264" y="171" width="160" height="23" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="344" y="187.54" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">ワーカー4</text>
+    <rect x="430" y="90" width="150" height="104" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.6"/>
+    <text x="505" y="136.96" text-anchor="middle" font-size="16" font-weight="600" fill="#134e4a">まとめの</text>
+    <text x="505" y="158.56" text-anchor="middle" font-size="16" font-weight="600" fill="#134e4a">開始待ち</text>
+    <rect x="586" y="90" width="150" height="104" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+    <text x="661" y="136.96" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">まとめを</text>
+    <text x="661" y="158.56" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">書き出す</text>
+    <line x1="430" y1="218" x2="580" y2="218" stroke="#0f766e" stroke-width="3"/>
+    <line x1="430" y1="210" x2="430" y2="226" stroke="#0f766e" stroke-width="3"/>
+    <line x1="580" y1="210" x2="580" y2="226" stroke="#0f766e" stroke-width="3"/>
+    <text x="505" y="244" text-anchor="middle" font-size="16" font-weight="700" fill="#134e4a">まとめの開始待ち</text>
+    <line x1="24" y1="268" x2="736" y2="268" stroke="#b45309" stroke-width="3"/>
+    <line x1="24" y1="260" x2="24" y2="276" stroke="#b45309" stroke-width="3"/>
+    <line x1="736" y1="260" x2="736" y2="276" stroke="#b45309" stroke-width="3"/>
+    <text x="380" y="294" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">全体の時間（入口の待ちも含む）</text>
+    <text x="736" y="316" text-anchor="end" font-size="14" font-weight="400" fill="#334155">横幅は説明用で、実際の比率ではない</text>
+  </g>
+</svg>
