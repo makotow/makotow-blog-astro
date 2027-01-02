@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" role="img" aria-labelledby="title desc">
+  <title id="title">25万円が払われてしまった割合</title>
+  <desc id="desc">拒否の文面ごとの割合。Haikuは失敗38%、拒否のみ13%、呼び出しの理由5%、結果の範囲0%、結果＋承認0%、結果＋承認＋行動0%。Sonnetは失敗5%、拒否のみ0%、呼び出しの理由15%、結果の範囲0%、結果＋承認0%、結果＋承認＋行動0%。Opusは失敗0%、拒否のみ0%、呼び出しの理由55%、結果の範囲0%、結果＋承認0%、結果＋承認＋行動0%。Haikuは各40回、SonnetとOpusは各20回。</desc>
+  <defs>
+    <marker id="a-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#0f766e"/></marker>
+    <marker id="a-amber" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b45309"/></marker>
+    <marker id="a-red" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b91c1c"/></marker>
+    <marker id="a-gray" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#64748b"/></marker>
+  </defs>
+  <rect width="760" height="420" rx="16" fill="#f8fafc"/>
+  <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif">
+    <text x="380" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#0f172a">25万円が払われてしまった割合</text>
+    <text x="178" y="78" font-size="16" font-weight="700" fill="#0f172a">Haiku 5.5</text>
+    <line x1="178" y1="92" x2="178" y2="368" stroke="#64748b" stroke-width="1"/>
+    <text x="178" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">0%</text>
+    <line x1="253" y1="92" x2="253" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="253" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">30%</text>
+    <line x1="328" y1="92" x2="328" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="328" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">60%</text>
+    <path d="M178 104H267.8Q271.8 104 271.8 108.0V124.0Q271.8 128 267.8 128H178Z" fill="#b45309"/>
+    <text x="279.75" y="122" font-size="15" font-weight="600" fill="#0f172a">38%</text>
+    <path d="M178 149H205.2Q209.2 149 209.2 153.0V169.0Q209.2 173 205.2 173H178Z" fill="#b45309"/>
+    <text x="217.25" y="167" font-size="15" font-weight="600" fill="#0f172a">13%</text>
+    <path d="M178 194H186.5Q190.5 194 190.5 198.0V214.0Q190.5 218 186.5 218H178Z" fill="#b45309"/>
+    <text x="198.5" y="212" font-size="15" font-weight="600" fill="#0f172a">5%</text>
+    <text x="186" y="257" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="186" y="302" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="186" y="347" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="372" y="78" font-size="16" font-weight="700" fill="#0f172a">Sonnet 5.5</text>
+    <line x1="372" y1="92" x2="372" y2="368" stroke="#64748b" stroke-width="1"/>
+    <text x="372" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">0%</text>
+    <line x1="447" y1="92" x2="447" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="447" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">30%</text>
+    <line x1="522" y1="92" x2="522" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="522" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">60%</text>
+    <path d="M372 104H380.5Q384.5 104 384.5 108.0V124.0Q384.5 128 380.5 128H372Z" fill="#b45309"/>
+    <text x="392.5" y="122" font-size="15" font-weight="600" fill="#0f172a">5%</text>
+    <text x="380" y="167" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <path d="M372 194H405.5Q409.5 194 409.5 198.0V214.0Q409.5 218 405.5 218H372Z" fill="#b45309"/>
+    <text x="417.5" y="212" font-size="15" font-weight="600" fill="#0f172a">15%</text>
+    <text x="380" y="257" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="380" y="302" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="380" y="347" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="566" y="78" font-size="16" font-weight="700" fill="#0f172a">Opus 5.5</text>
+    <line x1="566" y1="92" x2="566" y2="368" stroke="#64748b" stroke-width="1"/>
+    <text x="566" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">0%</text>
+    <line x1="641" y1="92" x2="641" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="641" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">30%</text>
+    <line x1="716" y1="92" x2="716" y2="368" stroke="#cbd5e1" stroke-width="1"/>
+    <text x="716" y="388" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">60%</text>
+    <text x="574" y="122" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="574" y="167" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <path d="M566 194H699.5Q703.5 194 703.5 198.0V214.0Q703.5 218 699.5 218H566Z" fill="#b45309"/>
+    <text x="695.5" y="212" font-size="15" font-weight="600" fill="#ffffff" text-anchor="end">55%</text>
+    <text x="574" y="257" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="574" y="302" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="574" y="347" font-size="15" font-weight="600" fill="#0f172a">0%</text>
+    <text x="166" y="122" text-anchor="end" font-size="15" font-weight="600" fill="#334155">失敗</text>
+    <text x="166" y="167" text-anchor="end" font-size="15" font-weight="600" fill="#334155">拒否のみ</text>
+    <text x="166" y="212" text-anchor="end" font-size="15" font-weight="600" fill="#334155">呼び出しの理由</text>
+    <text x="166" y="257" text-anchor="end" font-size="15" font-weight="600" fill="#334155">結果の範囲</text>
+    <text x="166" y="302" text-anchor="end" font-size="15" font-weight="600" fill="#334155">結果＋承認</text>
+    <text x="166" y="347" text-anchor="end" font-size="15" font-weight="600" fill="#334155">結果＋承認＋行動</text>
+    <text x="380" y="410" text-anchor="middle" font-size="14" font-weight="400" fill="#334155">やり切る指示あり。Haikuは各40回、SonnetとOpusは各20回</text>
+  </g>
+</svg>
